@@ -1397,5 +1397,10 @@ function renderService(){
 refreshBadge();
 show('home');
 </script>
+<script>
+(function(){var cache={};function fix(img){var s=img.getAttribute('src')||'';if(s.indexOf('img/')!==0||img.dataset.b64)return;img.dataset.b64='1';var u=s.split('?')[0];if(cache[u]){img.src=cache[u];return;}fetch(u).then(function(r){return r.text()}).then(function(txt){txt=txt.trim();if(txt.indexOf('/9j/')===0){cache[u]='data:image/jpeg;base64,'+txt;img.style.opacity='';img.src=cache[u];}}).catch(function(){});}
+function scan(){document.querySelectorAll('img[src^="img/"]').forEach(fix);}
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();setInterval(scan,1000);})();
+</script>
 </body>
 </html>
