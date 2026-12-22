@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>贤城非遗生活 · 网页样机（模拟数据）</title>
+<style>
+:root{--red:#C42819;--red-deep:#9E1E12;--gold:#E19825;--gold-l:#F2C66D;--ink:#2B2420;--ink2:#6B5F57;
+--paper:#F4ECDD;--paper2:#FBF6EC;--line:#E4D7C0;--green:#2E7D5B;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+body{max-width:520px;margin:0 auto;padding-bottom:74px;min-height:100vh;}
+.mockbar{background:#3a2f28;color:#F2C66D;font-size:11px;padding:6px 12px;text-align:center;letter-spacing:.5px;}
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#9E1E12,#C42819);color:#fff;padding:12px 14px 10px;}
+header.top .ttl{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:900;letter-spacing:1px;}
+.seal{width:24px;height:24px;border:2px solid var(--gold-l);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--gold-l);transform:rotate(-6deg);}
+.search{margin-top:10px;background:rgba(255,255,255,.95);border-radius:18px;padding:7px 12px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);}
+.search input{border:0;outline:0;flex:1;font-size:13px;background:transparent;color:var(--ink);}
+.screen{padding:0 0 12px;}
+.banner{margin:12px 14px 0;height:112px;border-radius:14px;position:relative;overflow:hidden;
+background:linear-gradient(135deg,#8E1B10,#C42819 60%,#D87A2A);color:#fff;padding:14px 16px;}
+.banner .k{font-size:10px;letter-spacing:3px;color:var(--gold-l);}
+.banner .t{font-size:21px;font-weight:900;margin-top:6px;}
+.banner .s{font-size:12px;margin-top:5px;opacity:.92;}
+.banner .orn{position:absolute;right:-10px;top:-26px;font-size:112px;opacity:.08;font-weight:900;}
+.sec{margin:16px 14px 8px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--red-deep);}
+.sec::before{content:"";width:4px;height:14px;background:var(--gold);border-radius:2px;}
+.sec small{font-weight:400;color:var(--ink2);font-size:11px;}
+.chans{display:flex;justify-content:space-around;padding:0 8px;}
+.chan{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;}
+.chan .c{width:52px;height:52px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;}
+.chan .t{font-size:13px;font-weight:800;}
+.chan .d{font-size:10px;color:var(--ink2);}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 14px;}
+.zone{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;position:relative;overflow:hidden;}
+.zone .zt{font-size:13px;font-weight:800;color:var(--red-deep);}
+.zone .zd{font-size:10px;color:var(--ink2);margin-top:3px;}
+.zone .zi{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:900;color:var(--gold);opacity:.35;}
+.recs{padding:0 14px;display:flex;flex-direction:column;gap:10px;}
+.rec{background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;overflow:hidden;}
+.rec .ph{width:88px;height:82px;flex:none;background:linear-gradient(135deg,#efe2c9,#e2cfae);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#B08A4A;position:relative;}
+.rec .info{padding:10px 12px;flex:1;min-width:0;}
+.rec .rt{font-size:13px;font-weight:800;line-height:1.35;}
+.rec .rs{font-size:11px;color:var(--ink2);margin-top:4px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rec .rp{font-size:14px;color:var(--red);font-weight:900;margin-top:6px;}
+.rec .rp small{color:var(--ink2);font-weight:400;font-size:11px;}
+.linkbar{margin:12px 14px 0;background:linear-gradient(90deg,#2f2a27,#4a423d);color:#fff;border-radius:10px;padding:11px 12px;display:flex;align-items:center;gap:10px;}
+.linkbar .ai{width:30px;height:30px;border-radius:8px;background:var(--gold);color:#4a2f00;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none;}
+.linkbar .lt{font-size:11px;line-height:1.45;}
+.linkbar .lt b{color:var(--gold-l);}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;height:60px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:30;}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--ink2);cursor:pointer;}
+.tab .i{font-size:18px;line-height:1;}
+.tab.on{color:var(--red);font-weight:800;}
+.tab .cbadge{position:absolute;top:2px;right:50%;transform:translateX(14px);background:var(--red);color:#fff;font-size:9px;min-width:15px;height:15px;border-radius:8px;line-height:15px;padding:0 4px;}
+.tab{position:relative;}
+.cat-tabs{display:flex;gap:8px;padding:12px 14px 4px;overflow-x:auto;}
+.cat-tab{flex:none;font-size:13px;padding:7px 15px;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--ink2);font-weight:700;cursor:pointer;}
+.cat-tab.on{background:var(--red);color:#fff;border-color:var(--red);}
+.chips{display:flex;gap:6px;padding:8px 14px 2px;overflow-x:auto;}
+.chip{flex:none;font-size:11px;padding:5px 11px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink2);cursor:pointer;}
+.chip.on{background:#FBEFD5;border-color:var(--gold);color:#8a5a00;font-weight:700;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px;}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;}
+.card .ph{height:112px;background:linear-gradient(135deg,#f0e3ca,#dfcaa6);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#B08A4A;position:relative;}
+.card .cap{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.35);color:#fff;font-size:9px;padding:2px 6px;border-radius:8px;font-weight:400;}
+.badge{position:absolute;left:0;top:0;background:var(--green);color:#fff;font-size:10px;padding:3px 8px;border-bottom-right-radius:8px;font-weight:800;}
+.badge.paid{background:#8a5a00;}
+.card .body{padding:8px 9px 9px;}
+.card .nm{font-size:12.5px;font-weight:800;line-height:1.3;height:2.6em;overflow:hidden;}
+.card .sub{font-size:10px;color:var(--ink2);margin-top:2px;height:1.3em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.card .pr{font-size:14px;color:var(--red);font-weight:900;margin-top:6px;}
+.card .pr small{font-size:10px;color:var(--ink2);font-weight:400;}
+.list{padding:4px 14px 8px;display:flex;flex-direction:column;gap:10px;}
+.row{background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;overflow:hidden;position:relative;cursor:pointer;}
+.row .ph{width:84px;flex:none;min-height:84px;background:linear-gradient(135deg,#f0e3ca,#dfcaa6);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#B08A4A;}
+.row .in{padding:9px 11px;flex:1;min-width:0;}
+.row .nm{font-size:13px;font-weight:800;}
+.row .ds{font-size:11px;color:var(--ink2);margin-top:3px;line-height:1.4;}
+.row .mt{font-size:11px;color:var(--red);margin-top:5px;font-weight:700;}
+.row .mt small{color:var(--ink2);font-weight:400;}
+.empty{padding:40px 14px;text-align:center;color:var(--ink2);font-size:13px;}
+/* 详情 */
+.detail{position:fixed;inset:0;max-width:520px;margin:0 auto;background:var(--paper2);z-index:60;overflow:auto;display:none;padding-bottom:74px;}
+.detail.open{display:block;}
+.d-top{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:15px;font-weight:800;z-index:2;}
+.d-top .back{width:30px;height:30px;border-radius:50%;background:#F1E7D6;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;}
+.d-hero{height:220px;background:linear-gradient(135deg,#f0e3ca,#dfcaa6);display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900;color:#B08A4A;position:relative;}
+.d-hero .cap{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.35);color:#fff;font-size:10px;padding:3px 8px;border-radius:8px;font-weight:400;}
+.d-body{padding:14px;}
+.d-price{color:var(--red);font-size:24px;font-weight:900;}
+.d-price small{font-size:12px;color:var(--ink2);font-weight:400;}
+.d-name{font-size:17px;font-weight:900;margin-top:8px;}
+.d-sub{font-size:12px;color:var(--ink2);margin-top:5px;}
+.d-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.d-tags span{font-size:10px;padding:3px 9px;border-radius:10px;background:#FBEFD5;color:#8a5a00;border:1px solid #EBCE95;}
+.d-h{font-size:13px;font-weight:800;color:var(--red-deep);margin:16px 0 6px;padding-left:8px;border-left:3px solid var(--gold);}
+.d-points{margin:0;padding-left:18px;font-size:12.5px;line-height:1.8;}
+.d-txt{font-size:12.5px;line-height:1.85;color:#443c36;text-align:justify;}
+.d-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:11px;color:var(--ink2);}
+.d-meta span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px;}
+.d-note{background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:11.5px;line-height:1.7;color:#5a5048;white-space:pre-wrap;}
+.d-foot{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#fff;border-top:1px solid var(--line);padding:9px 14px;display:flex;gap:10px;z-index:61;}
+.btn{flex:1;text-align:center;padding:11px 0;border-radius:22px;font-size:14px;font-weight:800;cursor:pointer;}
+.b1{background:#F6E7CA;color:#8a5a00;}
+.b2{background:linear-gradient(135deg,#C42819,#9E1E12);color:#fff;}
+.note{font-size:11px;color:var(--ink2);padding:10px 14px;line-height:1.6;}
+.kv{margin:0 14px 8px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.kv .r{display:flex;justify-content:space-between;padding:12px 14px;font-size:13px;border-bottom:1px solid #f1e7d6;}
+.kv .r:last-child{border-bottom:0;}
+.ph img,.d-hero img{width:100%;height:100%;object-fit:cover;display:block;}
+/* 登录 / 注册 / 档案 / 购物车 */
+.auth{padding:22px 18px 12px;}
+.auth h2{font-size:20px;font-weight:900;margin:0 0 4px;}
+.auth .sub{font-size:12px;color:var(--ink2);margin-bottom:18px;}
+.fld{margin-bottom:14px;}
+.fld label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:6px;}
+.fld input,.fld select{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0;}
+.fld input:focus,.fld select:focus{border-color:var(--red);}
+.fld .err{font-size:11px;color:var(--red);margin-top:4px;min-height:14px;}
+.frow{display:flex;gap:10px;}
+.frow .fld{flex:1;}
+.code-row{display:flex;gap:8px;}
+.code-row input{flex:1;}
+.code-btn{flex:none;border:1px solid var(--gold);background:#FBEFD5;color:#8a5a00;border-radius:10px;font-size:12px;font-weight:700;padding:0 12px;cursor:pointer;}
+.code-btn:disabled{opacity:.5;cursor:default;}
+.agree{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:var(--ink2);margin:6px 0 4px;}
+.agree input{margin-top:3px;}
+.agree a{color:var(--red);}
+.auth-btn{width:100%;margin-top:10px;border:0;border-radius:22px;padding:13px 0;font-size:15px;font-weight:800;cursor:pointer;}
+.auth-btn.primary{background:linear-gradient(135deg,#C42819,#9E1E12);color:#fff;}
+.auth-btn.ghost{background:#F6E7CA;color:#8a5a00;margin-top:10px;}
+.auth-link{text-align:center;font-size:12px;color:var(--ink2);margin-top:14px;}
+.auth-link b{color:var(--red);font-weight:700;cursor:pointer;}
+.hidden{display:none!important;}
+.avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#C42819,#E19825);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;flex:none;}
+.me-head{margin:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center;}
+.me-head .who{flex:1;min-width:0;}
+.me-head .nm{font-size:16px;font-weight:900;}
+.me-head .ph{font-size:12px;color:var(--ink2);margin-top:3px;}
+.me-head .mid{font-size:11px;color:#8a5a00;background:#FBEFD5;border:1px solid #EBCE95;border-radius:8px;padding:2px 8px;margin-top:6px;display:inline-block;}
+.me-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 14px;}
+.me-grid .g{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 12px;}
+.me-grid .g .gi{font-size:18px;}
+.me-grid .g .gn{font-size:12px;font-weight:800;margin-top:6px;}
+.me-grid .g .gv{font-size:11px;color:var(--ink2);margin-top:2px;}
+.cart-line{margin:0 14px 10px;background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;gap:10px;padding:11px;}
+.cart-line .cb{flex:none;display:flex;align-items:center;}
+.cart-line .cp{width:64px;height:64px;flex:none;border-radius:9px;overflow:hidden;background:#f0e3ca;}
+.cart-line .cp img{width:100%;height:100%;object-fit:cover;}
+.cart-line .ci{flex:1;min-width:0;}
+.cart-line .cn{font-size:13px;font-weight:800;line-height:1.35;}
+.cart-line .cs{font-size:11px;color:var(--ink2);margin-top:3px;}
+.cart-line .cr{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+.cart-line .pr{color:var(--red);font-weight:900;font-size:14px;}
+.qty{display:flex;align-items:center;gap:10px;}
+.qty button{width:24px;height:24px;border:1px solid var(--line);background:#fff;border-radius:7px;font-size:14px;cursor:pointer;color:var(--ink);}
+.qty b{font-size:13px;min-width:18px;text-align:center;}
+.cart-foot{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:10px;z-index:30;}
+.cart-foot .tot{flex:1;font-size:13px;}
+.cart-foot .tot b{color:var(--red);font-size:17px;}
+.cart-foot .go{background:linear-gradient(135deg,#C42819,#9E1E12);color:#fff;border-radius:20px;padding:10px 20px;font-size:14px;font-weight:800;cursor:pointer;border:0;}
+.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:rgba(43,36,32,.92);color:#fff;font-size:13px;padding:10px 16px;border-radius:20px;z-index:80;max-width:80%;text-align:center;}
+/* 确认订单 / 支付 / 订单 */
+.ord-card{margin:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;}
+.ord-card h4{font-size:13px;font-weight:900;margin:0 0 10px;}
+.ship-opt{display:flex;gap:10px;}
+.ship-opt .so{flex:1;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:12.5px;text-align:center;cursor:pointer;}
+.ship-opt .so.on{border-color:var(--red);background:#FBEFEF;color:var(--red);font-weight:700;}
+.ord-item{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);}
+.ord-item .oi-p{width:52px;height:52px;border-radius:8px;overflow:hidden;flex:none;background:#f0e3ca;}
+.ord-item .oi-p img{width:100%;height:100%;object-fit:cover;}
+.ord-item .oi-i{flex:1;min-width:0;}
+.ord-item .oi-n{font-size:13px;font-weight:700;}
+.ord-item .oi-s{font-size:11px;color:var(--ink2);margin-top:2px;}
+.ord-item .oi-r{display:flex;justify-content:space-between;align-items:center;margin-top:5px;}
+.ord-item .oi-pr{color:var(--red);font-weight:900;}
+.ord-total{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:10px;}
+.ord-total b{color:var(--red);font-size:18px;}
+.qr-box{display:flex;flex-direction:column;align-items:center;padding:14px 0;}
+.qr-box img{width:200px;height:200px;border-radius:12px;border:1px solid var(--line);}
+.qr-box .qr-amt{font-size:20px;font-weight:900;color:var(--red);margin-top:12px;}
+.qr-box .qr-tip{font-size:11px;color:var(--ink2);margin-top:6px;text-align:center;line-height:1.7;}
+.pay-status{display:flex;flex-direction:column;align-items:center;padding:34px 18px;text-align:center;}
+.pay-status .ps-ic{font-size:46px;}
+.pay-status .ps-t{font-size:17px;font-weight:900;margin-top:12px;}
+.pay-status .ps-d{font-size:12px;color:var(--ink2);margin-top:8px;line-height:1.8;}
+.order-line{margin:0 14px 10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;}
+.order-line .ol-top{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);}
+.order-line .ol-st{font-weight:700;color:var(--red);}
+.order-line .ol-mid{padding:8px 0;display:flex;gap:10px;}
+.order-line .ol-i{flex:1;font-size:12.5px;}
+.order-line .ol-bot{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:9px;}
+.order-line .ol-amt{font-weight:900;color:var(--red);}
+.auth-tabs{display:flex;gap:6px;background:#f3ead9;border-radius:10px;padding:4px;margin-bottom:14px;}
+.auth-tabs span{flex:1;text-align:center;font-size:13px;padding:8px 0;border-radius:8px;color:var(--ink2);cursor:pointer;}
+.auth-tabs span.on{background:#fff;color:var(--red);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08);}
+.ticket{display:flex;flex-direction:column;align-items:center;padding:18px 0 8px;}
+.ticket .qr-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;}
+.ticket .qr-code{width:220px;height:220px;}
+.ticket .qr-code svg{width:100%;height:100%;}
+.ticket .hx{font-size:22px;font-weight:900;letter-spacing:3px;margin-top:14px;}
+.ticket .hx-sub{font-size:12px;color:var(--ink2);margin-top:6px;}
+.ticket .dim{filter:grayscale(1);opacity:.55;}
+.staff-head{margin:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;}
+.staff-head .sh-name{font-weight:900;}
+.staff-head .sh-sub{font-size:12px;color:var(--ink2);margin-top:3px;}
+.staff-stats{display:flex;gap:10px;}
+.staff-stats .ss{text-align:center;}
+.staff-stats .ss b{font-size:18px;color:var(--red);}
+.staff-stats .ss div{font-size:11px;color:var(--ink2);}
+.scan-row{display:flex;gap:8px;}
+.scan-row input{flex:1;}
+.fav-btn{margin-left:auto;width:36px;height:36px;border-radius:50%;background:#F1E7D6;display:flex;align-items:center;justify-content:center;font-size:19px;cursor:pointer;color:#B08A4A;flex:none;}
+.fav-btn.on{color:var(--red);}
+.mini-btn{border:1px solid var(--line);background:#fff;border-radius:14px;padding:6px 12px;font-size:12px;cursor:pointer;color:var(--ink);min-height:32px;}
+.mini-btn.danger{color:var(--red);border-color:#E8B4AE;}
+.faq{background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 14px 9px;padding:13px 14px;font-size:14px;}
+.faq summary{font-weight:800;cursor:pointer;min-height:24px;}
+.faq .fa{font-size:13px;color:var(--ink2);line-height:1.7;margin-top:9px;}
+.addr-card{margin:0 14px 10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:14px;}
+.tag-def{font-size:10px;background:#FBEFD5;color:#8a5a00;border:1px solid #EBCE95;border-radius:8px;padding:2px 7px;margin-left:6px;}
+</style>
+</head>
+<body>
+<div class="mockbar">模拟数据 · 价格为暂定值，等甲方拍板后替换</div>
+<header class="top">
+  <div class="ttl"><span class="seal">贤</span>贤城非遗生活</div>
+  <div class="search">🔍 <input id="q" placeholder="搜 乳腐 · 土布 · 滚灯 · 研学"></div>
+</header>
+
+<!-- 首页 -->
+<div class="screen" id="v-home">
+  <div class="banner">
+    <div class="orn">遗</div>
+    <div class="k">奉 贤 · 金 海</div>
+    <div class="t">一条线路吃遍奉贤非遗</div>
+    <div class="s">手作 · 导览 · 体验，一键预约</div>
+  </div>
+  <div class="sec">四大频道 <small>吃 · 喝 · 穿 · 行</small></div>
+  <div class="chans" id="chans"></div>
+  <div class="sec">主题专区 <small>按场景挑</small></div>
+  <div class="zones" id="zones"></div>
+  <div class="sec">为你推荐 <small>首批上架 8 件</small></div>
+  <div class="recs" id="recs"></div>
+  <div class="linkbar">
+    <div class="ai">AI</div>
+    <div class="lt">线上预约 · 线下打卡<br><b>星海 Physical AI Town 5 楼</b> · AI 体验馆与孵化基地</div>
+  </div>
+</div>
+
+<!-- 分类 -->
+<div class="screen" id="v-cat" style="display:none">
+  <div class="cat-tabs" id="catTabs"></div>
+  <div class="chips" id="subTabs"></div>
+  <div class="grid" id="catGrid"></div>
+</div>
+
+<!-- 预约 -->
+<div class="screen" id="v-book" style="display:none">
+  <div class="cat-tabs" id="bookTabs"></div>
+  <div class="list" id="bookList"></div>
+</div>
+
+<!-- 我的 -->
+<div class="screen" id="v-me" style="display:none">
+  <div id="meLoggedOut">
+    <div class="me-head" style="justify-content:center;flex-direction:column;gap:10px;text-align:center;">
+      <div class="avatar">客</div>
+      <div class="who">
+        <div class="nm">未登录</div>
+        <div class="ph">登录后查看我的订单、预约与收藏，一人一档</div>
+      </div>
+      <button class="auth-btn primary" style="width:auto;padding:11px 30px;" onclick="goLogin()">登录 / 注册</button>
+    </div>
+  </div>
+  <div id="meLoggedIn" class="hidden">
+    <div class="me-head">
+      <div class="avatar" id="meAvatar">贤</div>
+      <div class="who">
+        <div class="nm" id="meName">—</div>
+        <div class="ph" id="mePhone">—</div>
+        <div class="mid" id="meMember">—</div>
+      </div>
+    </div>
+    <div class="me-grid" style="margin-top:10px;">
+      <div class="g" onclick="showOrders()"><div class="gi">📦</div><div class="gn">我的订单</div><div class="gv" id="meOrderCount">0 笔</div></div>
+      <div class="g" onclick="showMyBook()"><div class="gi">🗓</div><div class="gn">我的预约</div><div class="gv" id="meBookCount">0 场</div></div>
+      <div class="g" onclick="showOrders()"><div class="gi">🎫</div><div class="gn">我的核销码</div><div class="gv">见订单</div></div>
+      <div class="g" onclick="showAddr()"><div class="gi">📍</div><div class="gn">地址簿</div><div class="gv" id="meAddrCount">0 条</div></div>
+      <div class="g" onclick="showFav()"><div class="gi">⭐</div><div class="gn">我的收藏</div><div class="gv" id="meFavCount">0 件</div></div>
+      <div class="g" onclick="openStaffEntry()"><div class="gi">🛠</div><div class="gn">核销台</div><div class="gv">工作人员</div></div>
+      <div class="g" onclick="fake('公益时长（样机）')"><div class="gi">🌱</div><div class="gn">公益时长</div><div class="gv">0 小时</div></div>
+      <div class="g" onclick="showService()"><div class="gi">💬</div><div class="gn">客服</div><div class="gv">在线咨询</div></div>
+      <div class="g" onclick="logout()"><div class="gi">🚪</div><div class="gn">退出登录</div><div class="gv">切换账号</div></div>
+    </div>
+  </div>
+  <div class="kv" style="margin-top:10px">
+    <div class="r"><span>主体区分</span><span>公益（民非）｜商业（壹晋）</span></div>
+    <div class="r"><span>退改规则</span><span>公益提前 24h 取消 ›</span></div>
+  </div>
+  <div class="note">本页为样机：数据存本机浏览器，未接后端。价格/库存/场次均为暂定值，等甲方拍板后由 SKU 主表回填。登录/档案为前端本地模拟，不接真实账号体系。</div>
+</div>
+
+<!-- 登录 -->
+<div class="screen" id="v-login" style="display:none">
+  <div class="auth">
+    <div class="auth-tabs"><span id="ltUser" class="on" onclick="switchLoginTab('user')">用户登录</span><span id="ltStaff" onclick="switchLoginTab('staff')">工作人员</span></div>
+    <h2 id="lgTitle">登录</h2>
+    <div class="sub" id="lgSub">一个手机号 = 一个账号 = 一份档案</div>
+    <div id="lgUserForm">
+      <div class="fld"><label>手机号</label><input id="lgPhone" inputmode="numeric" maxlength="11" placeholder="11 位手机号"><div class="err" id="lgPhoneErr"></div></div>
+      <div class="fld"><label>登录密码</label><input id="lgPwd" type="password" maxlength="20" placeholder="6–20 位，字母+数字，可用 - _"><div class="err" id="lgPwdErr"></div></div>
+      <div class="agree"><input type="checkbox" id="lgAgree" checked><span>已阅读并同意《用户协议》《隐私政策》</span></div>
+      <button class="auth-btn primary" onclick="doLogin()">登录</button>
+      <div class="auth-link">忘记密码（短信验证码重置） · 新用户<b onclick="goRegister()">立即注册</b></div>
+    </div>
+    <div id="lgStaffForm" style="display:none">
+      <div class="fld"><label>工号</label><input id="stId" maxlength="20" placeholder="staff01 / staff02"><div class="err" id="stIdErr"></div></div>
+      <div class="fld"><label>核销员密码</label><input id="stPwd" type="password" maxlength="20" placeholder="样机演示密码"><div class="err" id="stPwdErr"></div></div>
+      <button class="auth-btn primary" onclick="staffLogin()">进入核销台</button>
+      <div class="auth-link">工作人员为点位核销员专用入口，不对外开放</div>
+    </div>
+  </div>
+</div>
+
+<!-- 注册 -->
+<div class="screen" id="v-register" style="display:none">
+  <div class="auth">
+    <h2>注册 · 建档</h2>
+    <div class="sub">手机号为唯一主键，注册即建立一人一档</div>
+    <div class="fld"><label>姓名</label><input id="rgName" maxlength="20" placeholder="真实姓名（用于自提核验）"><div class="err" id="rgNameErr"></div></div>
+    <div class="fld"><label>手机号</label><input id="rgPhone" inputmode="numeric" maxlength="11" placeholder="11 位手机号"><div class="err" id="rgPhoneErr"></div></div>
+    <div class="fld"><label>短信验证码</label>
+      <div class="code-row"><input id="rgCode" inputmode="numeric" maxlength="6" placeholder="6 位数字"><button class="code-btn" id="codeBtn" onclick="sendCode()">获取验证码</button></div>
+      <div class="err" id="rgCodeErr"></div>
+    </div>
+    <div class="frow">
+      <div class="fld"><label>登录密码</label><input id="rgPwd" type="password" maxlength="20" placeholder="6–20 位字母+数字，可用 - _"><div class="err" id="rgPwdErr"></div></div>
+      <div class="fld"><label>确认密码</label><input id="rgPwd2" type="password" maxlength="20" placeholder="再次输入"><div class="err" id="rgPwd2Err"></div></div>
+    </div>
+    <div class="fld"><label>所属群体</label><select id="rgGroup"><option>社区居民</option><option>亲子家庭</option><option>企业采购</option><option>游客</option></select></div>
+    <div class="fld"><label>常住地址（街道 + 详细地址）</label>
+      <select id="rgTown"><option>金海</option><option>南桥</option><option>奉城</option><option>庄行</option><option>青村</option><option>四团</option><option>柘林</option><option>其他</option></select>
+      <input id="rgAddr" style="margin-top:8px;" maxlength="60" placeholder="街道 + 门牌号，不少于 5 字">
+      <div class="err" id="rgAddrErr"></div>
+    </div>
+    <div class="agree"><input type="checkbox" id="rgAgree"><span>我已阅读并同意《用户协议》《隐私政策》</span></div>
+    <button class="auth-btn primary" onclick="doRegister()">注册并建档</button>
+    <div class="auth-link">已有账号？<b onclick="goLogin()">直接登录</b></div>
+  </div>
+</div>
+
+<!-- 购物车 -->
+<div class="screen" id="v-cart" style="display:none">
+  <div id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="tot">已选 <b id="cartCount">0</b> 件 · 合计 <b id="cartTotal">¥0</b></div>
+    <div class="go" onclick="checkout()">去结算</div>
+  </div>
+</div>
+
+<!-- 确认订单 -->
+<div class="screen" id="v-order" style="display:none">
+  <div id="orderBody"></div>
+  <div class="cart-foot" style="display:none" id="orderFoot">
+    <div class="tot">应付 <b id="orderAmt">¥0</b></div>
+    <div class="go" onclick="submitOrder()">提交订单</div>
+  </div>
+</div>
+
+<!-- 支付收款码 -->
+<div class="screen" id="v-pay" style="display:none">
+  <div id="payBody"></div>
+</div>
+
+<!-- 我的订单 -->
+<div class="screen" id="v-orders" style="display:none">
+  <div id="ordersBody"></div>
+</div>
+
+<!-- 我的核销码 -->
+<div class="screen" id="v-ticket" style="display:none">
+  <div id="ticketBody"></div>
+</div>
+
+<!-- 工作人员核销台 -->
+<div class="screen" id="v-staff" style="display:none">
+  <div id="staffBody"></div>
+</div>
+
+<!-- 我的收藏 -->
+<div class="screen" id="v-fav" style="display:none"><div class="sec">我的收藏</div><div id="favBody"></div></div>
+<!-- 地址簿 -->
+<div class="screen" id="v-addr" style="display:none"><div class="sec">地址簿</div><div id="addrBody"></div></div>
+<!-- 搜索结果 -->
+<div class="screen" id="v-search" style="display:none"><div id="searchBody"></div></div>
+<!-- 我的预约 -->
+<div class="screen" id="v-mybook" style="display:none"><div class="sec">我的预约</div><div id="myBookBody"></div></div>
+<!-- 客服 -->
+<div class="screen" id="v-service" style="display:none"><div class="sec">客服与常见问答</div><div id="serviceBody"></div></div>
+
+<div class="tabs">
+  <div class="tab on" data-v="home"><span class="i">🏠</span>首页</div>
+  <div class="tab" data-v="cat"><span class="i">▦</span>分类</div>
+  <div class="tab" data-v="cart"><span class="i">🛒<span class="cbadge hidden" id="cartBadge">0</span></span>购物车</div>
+  <div class="tab" data-v="book"><span class="i">🗓</span>预约</div>
+  <div class="tab" data-v="me"><span class="i">👤</span>我的</div>
+</div>
+
+<div class="detail" id="detail">
+  <div class="d-top"><div class="back" onclick="closeDetail()">‹</div><span id="dTitle">商品详情</span><div class="fav-btn" id="favBtn" onclick="toggleFavCurrent()" title="收藏">☆</div></div>
+  <div id="dInner"></div>
+</div>
+<div class="d-foot" id="dFoot" style="display:none">
+  <div class="btn b1" id="cartBtn">加入购物车</div>
+  <div class="btn b2" id="buyBtn">立即购买</div>
+</div>
+
+<script src="qrcode.min.js"></script>
+<script>
+var SKUS = [{"id":"F001","name":"鼎丰进京乳腐系列","cat":"吃","subcat":"腐乳酱菜","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["老字号","伴手礼","非遗","文创","企业定制","亲子","研学","时令","手作"],"zones":["伴手礼","企业定制","非遗手作","亲子研学"],"price":39,"stock":200,"unit":"罐","session":"","subtitle":"江南佐餐老味道一碟入魂的醇香","points_sale":["百年卤方慢发酵醇香入味佐餐","佐粥拌饭皆相宜开胃又下饭","玻璃小罐便携易存锁住鲜香佐餐"],"detail":"鼎丰进京乳腐系列是奉贤餐桌上传承已久的佐餐小菜，以黄豆与食盐为基，经制坯、霉化、腌渍、卤浸多道工序慢慢养成，成品块形完整、色泽红亮，入口先咸后鲜，细品有一层发酵带来的醇厚回甘，是白粥、米饭与面食的绝佳搭档。本系列按口味分为红腐、糟腐等多个规格，风味各有侧重，适合不同家庭的佐餐习惯，也便于按礼盒组合搭配。清晨一碗白粥配一小碟乳腐，是许多本地人记忆里的家常味道；外出旅行或办公便餐时，小罐装也方便随行取用。产品为常温耐储食品，不受季节限制，全年均可供应；开封后建议冷藏并尽快食用，以保持风味稳定。挑选时留意罐体标签口味与批次，红腐偏咸香、糟腐带酒香，初次尝试从小罐起，开封后汤色清亮、气味纯正再食。","notice":"本品为常温食品，请置于阴凉干燥处避光保存，开封后须冷藏并在短期内食用完毕。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。开封后请连同汤汁冷藏，取用使用洁净餐具，避免生水混入影响发酵风味。罐内汤汁可佐饭，取用后及时盖好盖子。购买前","story":"奉贤地处江南水乡，黄豆种植与豆制品加工由来已久。乳腐的制作讲究时节与耐心，坯体需在特定温湿度下自然霉化，再由师傅凭经验掌控腌渍与卤浸的分寸。这份靠时间沉淀的手艺，让一罐小小的乳腐有了说不尽的家常温度。一碟小菜配一碗白粥，朴素里藏着本地人对日子的讲究。"},{"id":"F002","name":"庄行伏羊套餐 & 羊肉伴手礼","cat":"吃","subcat":"羊肉熟食","form":"实物","subject":"商业类","verify":"快递发货","points":["庄行","星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","四团"],"tags":["时令","伴手礼","老字号","文旅线路","企业定制","非遗","亲子","研学","文创"],"zones":["伴手礼","企业定制","亲子研学","非遗手作"],"price":168,"stock":60,"unit":"份","session":"","subtitle":"庄行伏羊夏令进补的地道好滋味","points_sale":["庄行伏羊地域风味浓郁地道","熟食开袋即食方便省时省力","夏令进补温润不燥滋养身体"],"detail":"庄行伏羊套餐取自奉贤庄行一带的羊肉饮食传统，以本地山羊肉为主料，配以姜葱与十余味香辛料文火慢炖，肉质酥烂而不散，汤汁浓郁醇厚，膻味处理得干净，入口温润鲜香，是夏季伏天进补的地方风味代表。套餐含羊肉熟食与配套佐料，可依口味自由搭配；伴手礼规格采用密封包装，便于携带与馈赠亲友。伏天家人围坐，一锅热羊肉配清爽小菜，是庄行人消暑进补的老习惯；礼盒装也适合作为节令走访的伴手礼。伏羊肉以夏季伏天为传统食用季，供应高峰集中在六月至八月，其余月份按批次生产，具体供应期以当期公告为准。挑选时看包装是否完好、生产日期是否新鲜，解冻后肉质应紧实有弹性；加热以彻底沸腾为准，搭配米饭或面食都合适。礼盒装适合走访亲友，伏","notice":"本品为熟食制品，真空密封包装，常温可短期存放，开封后须冷藏并加热食用，变质胀袋请勿食用。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。加热时请彻底热透，配餐可搭清爽蔬菜解腻；真空包装漏气请勿食用。购买前请仔细阅读页面说明，如有疑","story":"庄行羊肉的古法可追溯到当地农家冬日圈养、夏日进补的生活智慧。伏天食羊讲究以热制热，用辛香料平衡羊肉的温补之气。一代代庄行人在灶台边守着翻滚的羊汤，把节令与身体的道理，熬进了一锅浓香里。一口热汤下肚，暖的是胃，也是一代代传下来的节令智慧。"},{"id":"F003","name":"奉贤老八样预制礼盒","cat":"吃","subcat":"预制合菜","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["老字号","伴手礼","非遗","企业定制","文创","亲子","研学","时令","手作"],"zones":["伴手礼","企业定制","非遗手作","亲子研学"],"price":298,"stock":80,"unit":"盒","session":"","subtitle":"八样老菜一盒端上地道的","points_sale":["奉贤传统八样合菜搭配齐整","复热即食省时省力家庭宴席","年节送礼体面周到有滋有味"],"detail":"奉贤老八样预制礼盒汇集本地流传已久的八道传统菜肴，按宴席菜式搭配组合，采用标准化预处理与低温锁鲜工艺，每道菜保留原有调味逻辑，复热后口感接近现做，既省去繁琐备菜，又留住宴席上的熟悉滋味。礼盒按人数与场合分规格，菜品荤素搭配、口味互补，适合家庭团圆、节日宴请与企业年会发放。年夜饭桌上摆出老八样，是许多奉贤家庭的固定仪式；忙碌工作日里，复热一盒也有家的味道。产品为冷冻预制菜，全年可供应，节令前后为需求高峰；须全程冷链储运，解冻后一次性加热食用。挑选时按家庭人数选择规格，荤素搭配的款式更适合宴请；查看配料表确认口味偏好，复热后先尝咸淡再按需调味。菜品荤素搭配合理，冷冻保存方便家庭常备。展现本地特色与","notice":"本品为冷冻预制菜，须零下十八摄氏度冷冻保存，食用前彻底复热，解冻后请勿再次冷冻，包装破损勿食。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。复热前无需解冻，隔水蒸或微波加热均可，加热后请一次性食用完毕。购买前请仔细阅读页面说明，","story":"老八样是奉贤民间宴席的记忆符号，逢年过节、婚嫁寿宴都少不了一桌讲究的八样菜。预制礼盒把这些散落在各家厨房的菜式整理归一，让忙碌的家庭也能在短时间内端出一桌有来历、有讲究的家常宴席。把复杂的宴席变简单，让每个家庭都能轻松端出仪式感。"},{"id":"F004","name":"神仙酒系列","cat":"吃","subcat":"酒类","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","四团","万景峰党群服务中心","青溪老街","吴房村","庄行"],"tags":["老字号","伴手礼","文创","企业定制","非遗","亲子","研学","时令","手作"],"zones":["伴手礼","企业定制","非遗手作","亲子研学"],"price":128,"stock":100,"unit":"瓶","session":"","subtitle":"奉贤本地佳酿入口绵柔回味悠长","points_sale":["奉贤本地纯粮固态发酵酿造","绵柔顺口落喉回味悠长顺滑","礼赠自饮两相皆宜倍儿有面子"],"detail":"神仙酒系列是奉贤本地酿造的白酒产品，以高粱与本地水源为原料，沿用传统固态发酵与蒸馏工艺，酒体清亮透明，香气以粮香与窖香为主，入口绵柔、落喉净爽，回味带一丝甘甜，适合慢饮细品。系列按度数与陈放时间分为多个规格，既有日常口粮款，也有适合礼赠的陈酿款，满足不同消费场景。亲友小聚时温一壶神仙酒，配上几样本地小菜，是奉贤人待客的实在方式；陈酿款也常作为节庆走访的礼品。白酒为耐储饮品，全年供应不受季节限制；开封后建议密封避光存放，放置一段时间后风味更趋稳定。挑选时按饮用场合选度数与规格，日常佐餐可选绵柔款，礼赠可选陈酿款；购买渠道请认准正规门店并保留票据。开瓶醒酒片刻风味更佳，佐餐搭配本帮菜很相宜。展现本","notice":"本品为酒精饮品，请适量饮酒，未成年人请勿饮酒，酒后请勿驾车。须避光密封保存，远离火源与高温。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。开瓶后建议尽快饮用，未饮完请盖紧瓶盖避光存放，远离火源与高温。购买前请仔细阅读页面说明，如","story":"神仙酒的酿造扎根于奉贤本地的酒文化，从制曲、发酵到蒸馏，每一步都依赖师傅对温度与时间的把控。窖池里的微生物群落随着岁月积累，赋予酒体独有的层次。这份看得见工艺、喝得出的踏实，是本地人偏爱它的原因。慢慢酿、慢慢存、慢慢喝，是对一瓶好酒朴素的尊重。"},{"id":"F005","name":"庄行蜜梨","cat":"吃","subcat":"时令鲜果","form":"实物","subject":"商业类","verify":"快递发货","points":["庄行","星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","四团"],"tags":["时令","伴手礼","亲子","研学","非遗","老字号","文创","手作","文旅线路"],"zones":["伴手礼","亲子研学","非遗手作","企业定制"],"price":68,"stock":300,"unit":"箱","session":"","subtitle":"庄行蜜梨一口清甜多汁的夏日鲜","points_sale":["庄行产地当日直采保证新鲜","皮薄汁多清甜爽口解渴消暑","现摘现发锁住一口春日鲜甜"],"detail":"庄行蜜梨产自奉贤庄行一带的梨园，当地土壤肥沃、水网密布，为梨树生长提供了良好条件，果实以皮薄、汁多、味甜著称，成熟的蜜梨果形端正，果肉细腻无渣，咬开后清甜的汁水充盈口腔， 格外清爽，是夏日消暑的时令佳果。按果径与糖度分级包装，既有单果家庭装，也有礼盒装；每批果品经人工筛选，剔除磕碰与未熟果。盛夏午后切一只冰镇蜜梨，清甜多汁解腻消暑；礼盒装也是走访亲友时拿得出手的时令心意。庄行蜜梨为典型时令水果，成熟采摘期集中在七月至九月，过季即下架，具体供应期以当年产季公告为准。挑选时以果形端正、捏之有弹性、表皮无伤痕者为佳，同一箱可按成熟度分批食用，偏硬的果实室温放置后再尝更甜。果香清甜宜鲜食，也可搭配酸奶","notice":"本品为生鲜果品，收到后请尽快食用，常温可短期存放，冷藏可延长保鲜；运输中出现轻微碰压属正常现象。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。运输中偶有轻微碰压不影响食用，如出现腐烂破损请联系客服处理。购买前请仔细阅读页面说明，","story":"庄行的梨园靠着黄浦江畔的泥沙淤积地滋养，果农们世代侍弄梨树，从疏花疏果到套袋采摘，每个环节都亲力亲为。一颗蜜梨从开花到成熟要经历整整一个夏天，果农用耐心换来了那一口清甜的浓缩。咬下去那一口清甜，是果农整个夏天汗水换来的回报。"},{"id":"F006","name":"奉贤锦绣黄桃 & 黄桃衍生品","cat":"吃","subcat":"时令鲜果","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["时令","伴手礼","文创","亲子","企业定制","非遗","老字号","研学","手作"],"zones":["伴手礼","企业定制","亲子研学","非遗手作"],"price":88,"stock":300,"unit":"箱","session":"","subtitle":"锦绣黄桃甜香满溢的","points_sale":["锦绣黄桃产地直供当季鲜果","果肉金黄香气浓郁甜酸适口","鲜果衍生品多样随心选购"],"detail":"奉贤锦绣黄桃是本地知名的时令果品，果形圆润、果皮金黄，果肉呈诱人的橙黄色，香气浓郁、甜酸适口，成熟黄桃肉质紧密而多汁，富含果香，既可鲜食，也适合加工为罐头、果酱与果饮，是夏季伴手礼的热门选择。本系列提供鲜果与多种衍生品，鲜果按规格分级，衍生品便于储存与携带，满足自食、馈赠与员工福利等不同需求。盛夏切开一只锦绣黄桃，金黄果肉与浓郁香气让人食欲大开；黄桃罐头与果饮则是四季皆宜的甜蜜储备。鲜果供应集中在七月至九月的成熟季，过季下架；黄桃罐头与果饮等衍生品可全年供应，具体以当期库存为准。鲜果挑选以果面金黄、香气明显、软硬适中为宜，加工品则看配料表与生产日期；鲜果与罐头搭配购买可兼顾当季与常备。鲜果宜当","notice":"鲜果为生鲜品，收到后按成熟度分批食用，冷藏可延缓变软；罐头类开封后须冷藏并尽快食用，胀罐勿食。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。鲜果请按成熟度分批食用，偏硬的果实可常温放置一二日再食。购买前请仔细阅读页面说明，如有疑","story":"奉贤的黄桃种植有着几十年的积累，果农们在品种选育与栽培管理上不断摸索，让锦绣黄桃的甜度与香气逐年稳定。每到成熟季，果园里一派繁忙，从采摘到分装环环相扣，把夏天的甜香及时送到消费者手中。从枝头到瓶中，奉贤把夏天饱满的甜香留了下来。"},{"id":"F007","name":"青团、芥菜塌饼","cat":"吃","subcat":"米面糕点","form":"实物","subject":"商业类","verify":"快递发货","points":["万景峰党群服务中心","星海 Physical AI Town 5 楼","青溪老街","吴房村","庄行","四团"],"tags":["时令","手作","非遗","亲子","研学","老字号","伴手礼","文创","文旅线路"],"zones":["非遗手作","亲子研学","伴手礼","企业定制"],"price":36,"stock":120,"unit":"份","session":"","subtitle":"江南时令糕点软糯清香应季尝鲜","points_sale":["清明时令传统糕点尝鲜正当时","艾草清香软糯适口甜而不腻","手工现做限时供应数量有限"],"detail":"青团与芥菜塌饼是江南地区清明前后的传统米面糕点，以糯米粉为皮，青团裹入艾草汁染成碧绿，芥菜塌饼则融入当季野菜，外皮软糯带韧，内馅或甜或咸，入口有草木的清苦回甘，是春天独有的时令滋味，讲究现做现吃。产品按甜咸两种口味与不同规格供应，甜口多为豆沙芝麻，咸口以芥菜与鲜肉为主，满足不同喜好。清明踏青时带上一盒青团，是江南人延续多年的习惯；芥菜塌饼配一盏清茶，也是春日里惬意的点心。青团与芥菜塌饼为强时令糕点，供应集中在清明前后数周，过季即停售，具体窗口期以当年公告为准。挑选时按口味偏好选甜口或咸口，青团以表皮碧绿、触感柔软为上；购买后尽快食用，隔水回蒸能恢复刚出锅的软糯口感。甜咸两味各有所长，配一盏清茶","notice":"本品为短保糕点，常温阴凉处可短期存放，冷藏可延缓变质，食用前回蒸口感更佳；如出现异味请勿食用。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。食用前隔水蒸五至八分钟口感更佳，一次吃不完请冷藏并尽快吃完。购买前请仔细阅读页面说明，如","story":"青团与塌饼的做法代代相传，江南人用艾草与野菜把春天揉进米面里。清明前后采艾、和面、包馅，一家老小围坐动手，既是点心也是节俗。这份跟随节气走的手艺，让食物有了时间的刻度。跟随节气做点心，是江南人对自然节律温柔的回应。"},{"id":"F008","name":"青村港本帮菜体验餐","cat":"吃","subcat":"到店餐饮","form":"实物","subject":"商业类","verify":"到店消费核销","points":["庄行","星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","四团"],"tags":["老字号","亲子","文旅线路","企业定制","非遗","伴手礼","研学","时令","文创"],"zones":["企业定制","亲子研学","非遗手作","伴手礼"],"price":98,"stock":40,"unit":"位","session":"","subtitle":"本帮家常菜到店慢慢尝的地道味","points_sale":["地道本帮家常浓油赤酱入味","到店现做热菜新鲜热气上桌","适合小聚与团队聚餐分享"],"detail":"青村港本帮菜体验餐以奉贤本地家常菜为主题，选用当季食材，沿用浓油赤酱的本帮烹饪手法，现点现做，菜品讲究火候与调味的平衡，红烧类醇厚入味，清炒类突出食材本鲜，让人吃得踏实又暖心。体验餐按人数提供多种套餐组合，可按需加菜，适合家庭小聚、朋友聚餐与企业团建的用餐安排。忙碌一天后约上三五好友到店小聚，几道热菜配一壶茶，是本帮菜舒服的打开方式；团餐也便于统一安排。菜品随季节调整，优先选用当季食材，具体菜单以门店当日供应为准；节假日建议提前预约以免等位。挑选套餐时按人数与口味选择，下单后请先预约再出行；到店核验套餐内容，如有忌口或特殊需求请提前与门店沟通。到店建议提前预约，套餐可按需加点调整。展现本地特色","notice":"本产品为到店消费核销，购买后凭核销码到店验券，请提前预约并说明人数；套餐内容以门店当期菜单为准。退改规则：未核销可申请退款，核销后不适用；节假日等位与菜单以门店为准。套餐所含菜品以门店当日为准，如有忌口请在预约时提前说明。购买前请仔细阅读页","story":"本帮菜的灵魂在于对家常味道的坚守。青村一带的餐馆把本地家常菜的做法延续至今，从选料到调味都透着过日子的精打细算与讲究，一碗红烧肉、一道时蔬，吃的是熟悉的烟火气。一桌家常菜，吃的是味道，守的是本地生活的实在劲儿。"},{"id":"H001","name":"奉贤本土草本养生茶包","cat":"喝","subcat":"草本茶饮","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","柘林","万景峰党群服务中心","青溪老街","吴房村","庄行"],"tags":["手作","伴手礼","非遗","文创","研学","老字号","亲子","时令","文旅线路"],"zones":["伴手礼","非遗手作","亲子研学","企业定制"],"price":58,"stock":150,"unit":"盒","session":"","subtitle":"本土草本泡一杯清爽的日常好茶","points_sale":["本土草本精心配伍温和调理","独立茶包便携易泡随时一杯","草本原材无过多添加 日常佐饮温润适口"],"detail":"奉贤本土草本养生茶包选用本地常见的药食同源草本材料，按传统配伍思路组合，经清洗、切制、烘干后装入茶包，冲泡后汤色清亮，草本香气自然舒展，口感清润微甘，不含过多添加，适合作为日常饮水之外的温和补充。茶包按不同配伍分为清润、暖胃等多个规格，独立小包装便于控制用量与携带，办公室与家中冲泡都方便。工作间隙泡一杯草本茶，温热下肚舒缓身心；秋冬干燥时节，一杯清润茶饮也是照顾自己的简单方式。茶包为干燥制品，全年供应不受季节限制；开封后请密封防潮，建议在保质期内饮用以获得稳定口感。挑选时按体质与口味选配伍，清润款适合日常，暖胃款适合凉季；冲泡前先看原料是否干燥无霉变，密封保存可延长风味。每日一杯温和调理，秋冬","notice":"本品为代用茶，非药品，不能替代药物治疗。孕妇、哺乳期及特殊体质者饮用前请咨询专业人士。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。建议用沸水冲泡并加盖焖三分钟，可依口味续水，隔夜茶汤请勿饮用。购买前请仔细阅读页面说明，如有疑问","story":"奉贤乡间素有采食草本的传统，许多花草在当时令里就是泡水喝的日常材料。把分散的民间经验整理成配伍清晰的茶包，既保留了草本的本味，也让这份就地取材的智慧更适合现代人的节奏。把田野里的草本泡进杯中，是就地取材的古老智慧。"},{"id":"H002","name":"黄桃果饮、桃花饮","cat":"喝","subcat":"果味饮品","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","庄行","万景峰党群服务中心","青溪老街","吴房村","四团"],"tags":["时令","文创","伴手礼","亲子","非遗","老字号","研学","手作","文旅线路"],"zones":["伴手礼","亲子研学","非遗手作","企业定制"],"price":32,"stock":150,"unit":"箱","session":"","subtitle":"黄桃入饮清甜一整季的浓郁果香","points_sale":["锦绣黄桃鲜果原料酿制而成","果香浓郁口感清爽解腻消暑","冷藏饮用风味更佳宜人畅快"],"detail":"黄桃果饮与桃花饮以奉贤本地锦绣黄桃为原料，经榨汁、调配与杀菌工艺制成，保留了黄桃特有的浓郁果香与清甜，入口果味饱满、甜度适中，桃花饮则在果香之外添了一层淡雅花香，冷藏后饮用清爽解腻，是夏日饮品的好选择。产品按口味分为黄桃与桃花两类，采用便携瓶装，适合日常饮用、聚会分享与礼盒组合，规格灵活可选。盛夏从冰箱取出一瓶冰镇果饮，果香扑面而来；聚餐时搭配本帮菜，也能起到清口解腻的作用。果饮以当季黄桃为原料集中生产，全年分批次供应；开封后须冷藏并尽快饮用，未开封可常温避光存放。挑选时按口味选黄桃或桃花风味，喜欢果香浓郁选前者，偏爱淡雅花香选后者；饮用前摇匀，冷藏后风味更佳。果香浓郁适合全家，夏季冰镇风味更","notice":"本品为含糖果味饮品，开封后请冷藏并在短期内饮用完毕，出现胀瓶、异味请勿饮用，儿童请在成人指导下开启。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。饮用前请摇匀，开盖后请一次喝完，未开封请存放于阴凉处避光。购买前请仔细阅读页面说明","story":"把夏天的黄桃做成可以带走的饮品，起因是果农对丰产年份的朴素的珍惜。从鲜果到果饮，多一道工序就多一份保存甜蜜的可能，也让不在产季的人们，仍能在瓶子里找到那口熟悉的奉贤果香。把丰产年的甜蜜装进瓶子，是果农对好收成的朴素珍惜。"},{"id":"H003","name":"蜂产品","cat":"喝","subcat":"蜂蜜蜂产品","form":"实物","subject":"商业类","verify":"快递发货","points":["四团","柘林","星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村"],"tags":["时令","伴手礼","老字号","文创","企业定制","非遗","亲子","研学","手作"],"zones":["伴手礼","企业定制","非遗手作","亲子研学"],"price":78,"stock":120,"unit":"瓶","session":"","subtitle":"本地蜂蜜甜得纯粹的自然好滋味","points_sale":["本地蜂场直供自然成熟新鲜","天然成熟蜜源纯正香甜浓郁","冲饮佐餐皆宜甜而不腻顺口"],"detail":"奉贤蜂产品来自本地蜂场，蜜蜂采集周边蜜源植物花蜜，经充分酿造形成自然成熟的蜂蜜，质地浓稠、香气纯正，入口甜润不腻，回味带淡淡花香，既可直接冲水饮用，也可搭配面包、酸奶或入菜调味，是日常饮食的天然甜味来源。产品按蜜源与规格分为多个款式，另有蜂蜡等衍生品，采用密封罐装便于保存，适合家庭常备与礼赠。清晨一杯温蜂蜜水，润喉又舒服；烘焙或冲调饮品时加一勺，也能让味道更自然柔和。蜂蜜取蜜集中在花期之后的夏秋两季，全年分批次供应；低温结晶属正常现象，温水化开即可恢复流动性。挑选时按蜜源与用途选规格，日常冲饮选流畅蜂蜜，佐餐烘焙可选结晶款；查看标签中的蜜源说明与生产日期，温水冲调更佳。冲水佐餐皆宜，结晶属正常","notice":"本品为天然蜂蜜，请用干燥洁净勺取用，避免混入水分；一岁以下婴儿请勿食用，开封后密封阴凉处保存。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。取用请用干燥洁净的勺，避免带入生水；结晶不影响品质，温水可化开。购买前请仔细阅读页面说明","story":"奉贤的养蜂人跟着花期辗转，把蜂箱安放在蜜源充裕的田埂与果园边。取蜜讲究时机，太早太晚都不合适，靠的是养蜂人对季节的熟悉。一罐蜂蜜里，装着一方水土的花开花落。一罐蜂蜜的背后，是养蜂人追着花期走过的漫长路途。"},{"id":"C001","name":"庄行土布系列","cat":"穿","subcat":"土布服饰织品","form":"实物","subject":"商业类","verify":"快递发货","points":["庄行","星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","四团"],"tags":["非遗","手作","文创","亲子","研学","企业定制","老字号","伴手礼","时令"],"zones":["非遗手作","亲子研学","企业定制","伴手礼"],"price":128,"stock":80,"unit":"件","session":"","subtitle":"庄行土布织进日子里的古朴纹样","points_sale":["庄行土布老织机手工织造","天然棉麻透气吸汗亲肤质感","条纹格子手织肌理 朴素耐看越洗越柔软"],"detail":"庄行土布系列以本地传统土布为面料，沿用老式木织机织造，布面带有手工织造特有的细微肌理，朴素而耐看，纱线经过纺、浆、织等多道工序，成布厚实挺括、透气吸汗，色织纹样多为条纹与格子，带着浓浓的乡土气息。系列涵盖围巾、桌布、包袋与服饰小件，兼顾实用与纪念意义，适合日常使用、家居布置与文创礼赠。一方土布桌布铺在餐桌上，家常饭菜也多了几分温度；土布包袋轻便耐用，是逛老街时的贴心搭档。土布为耐储纺织品的常规品类，全年可供应；部分限量纹样按批次生产，售罄后以下一批次为准。挑选时按用途选幅面与纹样，桌布宜选大格，围巾可选细纹；土布有天然色差属正常，收到后先过水再使用更柔软。土布越洗越柔软，家居使用更显质朴韵味。","notice":"本品为棉麻质地，首次使用前建议冷水轻柔洗涤，避免暴晒与高温烘干，轻微缩水与色差属手工织造正常现象。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。首次洗涤建议单独手洗，水温不宜过高，晾干后低温熨烫可恢复平整。购买前请仔细阅读页面说","story":"庄行土布的织造技艺靠母女、师徒之间口传手教延续下来。一架老织机、一把梭子，织出的不仅是布，更是当地人对日子的经营。那些朴素的条纹与格子，是几代人审美与生活的沉淀。梭子来回之间，织进的是布，也是日子磨出的耐心。"},{"id":"C002","name":"中式盘扣饰品、配饰","cat":"穿","subcat":"中式盘扣配饰","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["手作","文创","非遗","伴手礼","亲子","老字号","研学","时令","文旅线路"],"zones":["非遗手作","伴手礼","亲子研学","企业定制"],"price":46,"stock":120,"unit":"件","session":"","subtitle":"一枚盘扣系住东方的含蓄好韵味","points_sale":["手工盘扣精致盘绕成型好看","点缀衣襟与包袋平添韵味","小巧精致易搭配携带方便"],"detail":"中式盘扣饰品与配饰以传统盘扣工艺为基础，将棉线或丝线手工盘绕、缝制成各式花扣，再配以现代配件，扣型饱满、线条流畅，既有古典的含蓄，又能融入日常穿搭，别在衣襟、旗袍或布包上，便添了一抹东方韵味。产品按花型与颜色分为多款，可作胸针、发饰或包包装饰，小巧轻便，适合搭配服饰与作为文创小礼。在素色外套上别一枚盘扣胸针，整体气质立刻生动起来；手作爱好者也常把它用在自己的布艺作品上。盘扣饰品为常备文创品类，全年可供应；部分花型为限量手工款，售完以补货公告为准。挑选时按佩戴场景选花型，素色衣襟宜配小巧款，布包可配稍大款；检查盘扣缝线是否牢固，避免与尖锐物同放勾丝。盘扣点缀衣襟，手作温度藏在细密针脚里。展现本地","notice":"本品为手工饰品，请避免沾水与用力拉扯，存放时避免重压变形；内含细小配件，儿童佩戴须成人看护。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。佩戴时避免沾水与化妆品接触，不戴时请放入首饰袋妥善保存。购买前请仔细阅读页面说明，如有疑问","story":"盘扣是中式服装上的点睛之笔，讲究的是一针一线的手工功夫。把盘扣从衣襟上取下来做成饰品，是让传统工艺走进日常生活的尝试，让更多年轻人愿意把它戴在身上、带在身边。一枚小扣，把东方的含蓄与巧思别在了日常衣襟上。"},{"id":"C003","name":"奉城木雕随身小摆件","cat":"穿","subcat":"木雕文玩","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","四团","万景峰党群服务中心","青溪老街","吴房村","庄行"],"tags":["非遗","文创","手作","伴手礼","研学","老字号","亲子","时令","文旅线路"],"zones":["非遗手作","伴手礼","企业定制","亲子研学"],"price":68,"stock":60,"unit":"件","session":"","subtitle":"奉城木雕掌心里慢慢盘亮的温度","points_sale":["奉城木雕传统工艺精雕细琢","掌心大小随身携带便把玩","因材施艺保留木纹 掌心把玩渐生包浆"],"detail":"奉城木雕随身小摆件以本地木雕工艺制作，选取纹理细密的木料，经起稿、粗凿、细刻与打磨，雕成小巧的随身物件，件件保留木料天然纹理，刀工利落、线条圆润，握在手里温润有分量，随着日常把玩会逐渐形成温润的包浆。摆件题材多为吉祥纹样与小巧动物，尺寸适合随身把玩或置于案头，也适合作为有工艺感的文创礼品。工作间隙在掌心把玩一枚木雕小件，是许多人放松的方式；放在书桌或茶席上，也是一件耐看的陈设。木雕为常规文创品类，全年可供应；因木料纹理各异，每件细节略有差异，属手工制作的正常特点。挑选时看雕工是否圆润、木纹是否清晰，随身件以掌心可握为宜；新件可用软布盘擦，随时间推移会愈发温润有光泽。随身把玩日久生润，掌心木件越","notice":"本品为木制品，请避免长时间浸水与暴晒，可用柔软干布擦拭保养；细微色差与木纹差异为天然材质特征。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。日常可用干净软布轻擦，长期把玩会自然形成温润光泽，勿用化学清洁剂。购买前请仔细阅读页面说","story":"奉城木雕讲究因材施艺，一块木料能雕成什么，全看匠人对纹理与形状的判断。随身小摆件把这门大件工艺浓缩到掌心，让人在把玩之间，摸到木头被时间打磨出的温度。木料在掌心被慢慢盘亮，手艺也跟着被记住、被传下去。"},{"id":"C004","name":"滚灯文创穿戴配饰","cat":"穿","subcat":"滚灯文创配饰","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["非遗","文创","亲子","研学","手作","老字号","伴手礼","时令","文旅线路"],"zones":["非遗手作","亲子研学","伴手礼","企业定制"],"price":39,"stock":150,"unit":"件","session":"","subtitle":"把滚灯戴在身上的文创精巧设计","points_sale":["滚灯元素文创巧思设计独特","轻便好搭不张扬有辨识度","亲子同款趣味十足可合影"],"detail":"滚灯文创穿戴配饰以奉贤滚灯的形象元素为灵感，将滚灯的圆融造型与色彩转化为可穿戴的饰品与小配件，设计简洁、配色明快，既有地方文化的辨识度，又不过分夸张，适合日常佩戴，也是亲子搭配的趣味选择。产品涵盖徽章、挂饰、发饰等类型，轻便耐用，适合作为研学活动的纪念品与传播地方文化的文创小物。参加滚灯体验课后别上一枚主题徽章，是孩子记住这堂课的方式；亲子同款配饰也让出游多了一份默契。滚灯文创为常备品类，全年可供应；部分款式随主题活动更新，具体以当期上架款式为准。挑选时按搭配需求选类型，徽章适合点缀外套，挂饰适合配包；检查配件连接是否牢固，日常避免浸水与重压即可长久使用。文创配饰轻便有趣，是传播地方文化的小物","notice":"本品为文创配饰，请避免沾水与重压，金属部件如出现氧化属正常现象，可用软布轻拭；儿童佩戴须成人看护。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。如有金属部件请避免接触汗液与香水，出现轻微氧化用软布擦拭即可。购买前请仔细阅读页面说","story":"滚灯是奉贤极具辨识度的民间活动，把它的形象做成可以戴在身上的配饰，是让传统文化变得亲近的一步。当一枚小小的滚灯徽章出现在日常穿搭里，地方文化也就跟着走进了更多人的生活。让地方文化以轻巧的模样出现，才会被更多年轻人接纳。"},{"id":"C005","name":"乡土纸艺剪纸成品","cat":"穿","subcat":"纸艺剪纸","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","柘林","万景峰党群服务中心","青溪老街","吴房村","庄行"],"tags":["非遗","手作","文创","亲子","研学","老字号","伴手礼","时令","文旅线路"],"zones":["非遗手作","亲子研学","伴手礼","企业定制"],"price":28,"stock":200,"unit":"件","session":"","subtitle":"一张红纸剪出日子的满满好彩头","points_sale":["传统剪纸手艺一剪成型精美","红纸吉祥题材丰富寓意好","镂空线条连贯流畅 装框悬挂喜庆耐看"],"detail":"乡土纸艺剪纸成品以传统剪纸手艺制作，选用红色宣纸与彩色纸张，经起稿、折叠与剪刻，形成寓意吉祥的图案，线条流畅、镂空细腻，题材多为花卉、鸟兽与节庆符号，红纸映衬下喜庆而不俗气，装裱后极具观赏性。产品按尺寸与题材分为多种规格，既有适合装框悬挂的大幅作品，也有可作书签与礼卡装饰的小件。节庆时把一幅剪纸贴在窗上或装裱挂起，家里立刻有了喜气；剪纸书签也是伴读与送礼的小心思。剪纸为常备文创品类，全年可供应；节庆前后吉祥题材款式更为丰富，具体以当期款式为准。挑选时按用途选尺寸，窗花宜选大幅，书签宜选小件；图案线条应连贯流畅、镂空干净，收到后平放避光保存可长久观赏。剪纸装裱后悬挂，节日里更添一份喜庆氛围。","notice":"本品为纸制品，请避免受潮与折叠压损，建议装裱或平放保存；阳光长期直射可能导致纸张褪色。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。收到后请平放于硬纸板上，避免卷曲受潮，装裱时建议请专业人士操作。购买前请仔细阅读页面说明，如有疑","story":"剪纸是流传在民间的古老手艺，一把剪刀、一张红纸，就能剪出人们对好日子的盼头。乡土剪纸把节庆里的祝福定格在纸面上，让这份朴素的喜庆，可以长久地留在家里。红纸剪出的不只是图案，更是人们对好日子的朴素祝愿。"},{"id":"X001","name":"滚灯体验课","cat":"行","subcat":"非遗手作体验课","form":"体验","subject":"公益类","verify":"预约场次核销","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["非遗","亲子","研学","手作","文旅线路","老字号","伴手礼","时令","文创"],"zones":["非遗手作","亲子研学","企业定制","伴手礼"],"price":0,"stock":20,"unit":"人","session":"每周六 10:00–11:30 / 14:00–15:30（每场 20 人）","subtitle":"亲手转一回奉贤滚灯的热闹体验","points_sale":["滚灯动手亲身体验热闹有趣","公益免费场开放预约参加","亲子同玩上手快 一节课读懂滚灯来历"],"detail":"滚灯体验课以奉贤滚灯为主题，安排参与者了解滚灯的来历与制作要点，并在指导下动手体验滚灯的运作方式，课程由讲解与实操两部分组成，先用通俗语言介绍滚灯的地方背景，再带领大家完成一次安全的动手尝试，寓教于乐。课程设有公益免费场次，面向亲子家庭与研学团队开放，名额有限按预约先后安排，具体场次以预约页面为准。周末带孩子来上一堂滚灯体验课，在动手的过程中认识家乡文化；研学团队也可把本课纳入一日行程。体验课按周末与节假日排期，具体日期与时段以预约页面为准；公益场名额有限，约满即止。预约时请选择适合自己的场次，亲子场次建议监护人陪同；到场后先听讲解再动手，安全须知以现场说明为准。公益场名额有限，建议提前预约按","notice":"本体验课为公益免费场，报名后请按时到场，如不能前往请提前取消；未成年人须由监护人全程陪同。退改规则：公益场请提前24小时取消，付费场按预约协议办理；具体以预约页面公示为准。请提前十分钟到场签到，穿着便于活动的衣物，课程材料由现场统一提供。","story":"滚灯是奉贤家喻户晓的民间活动，把这项热闹的技艺带进体验课堂，是为了让更多人尤其是孩子能亲手触碰它。从观看到上手，一次体验胜过千言万语，文化的种子往往就这样悄悄种下。从旁观到亲手尝试，一次体验就能播下认同的种子。"},{"id":"X002","name":"土布染织手作工坊","cat":"行","subcat":"非遗手作体验课","form":"体验","subject":"商业类","verify":"预约场次核销","points":["庄行","星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","四团"],"tags":["非遗","手作","亲子","研学","企业定制","文创","老字号","伴手礼","时令"],"zones":["非遗手作","亲子研学","企业定制","伴手礼"],"price":88,"stock":12,"unit":"人","session":"每周日 09:30–11:30（每场 12 人，含材料）","subtitle":"亲手织一块属于自己的土布作品","points_sale":["土布染织全流程亲自动手做","作品可带回家留作美好纪念","草木染色体验色彩 作品装裱留作纪念"],"detail":"土布染织手作工坊带参与者走一遍土布从纱线到布面的过程，包括认识织机、学习简单织造与体验草木染色，在老师指导下亲手操作，完成一小块带着自己手感的布片，作品可装裱或做成小物件带走，留存一份亲手制作的记忆。工坊按场次接待个人、亲子家庭与团体，可结合企业团建定制内容，名额与排期以预约页面为准。周末约上朋友来工坊织一小块布，慢下来的节奏让人放松；企业团建时，集体手作也是拉近距离的好方式。工坊按周末与工作日分场排期，具体日期与时段以预约页面为准；热门场次建议提前预约。预约时按参与人数选择场次，团建可提前说明定制需求；作品材料由现场提供，建议穿便于活动的衣物并准时到场。亲手织就的布片独一无二，留住手作记忆。","notice":"报名后请按时到场，材料由工坊提供，作品可带走；如需取消请提前告知，未成年人须由监护人陪同。退改规则：公益场请提前24小时取消，付费场按预约协议办理；具体以预约页面公示为准。作品当日可取走，请穿着不怕沾染颜料的衣物，长发请自行束起。购买前请仔","story":"土布染织的手艺藏在老织机的吱呀声里。工坊把原本安静躺在博物馆里的工艺，变成可以亲手试一试的体验，让织布的节奏与染色的惊喜，被更多年轻人记住。手上的布片虽小，却连着一门手艺漫长的来路。这一针一梭的体验，让古老的织造在年轻人手里重新活了起来。"},{"id":"X003","name":"白杨村山歌 / 奉贤山歌剧赏析","cat":"行","subcat":"非遗演艺赏析","form":"体验","subject":"公益类","verify":"预约场次核销","points":["吴房村","星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","庄行","四团"],"tags":["非遗","亲子","研学","文旅线路","老字号","伴手礼","时令","文创","手作"],"zones":["非遗手作","亲子研学","伴手礼","企业定制"],"price":0,"stock":30,"unit":"人","session":"每月第 2、4 周周六 14:00–15:00（每场 30 人）","subtitle":"听一曲奉贤山歌让心真正慢下来","points_sale":["奉贤山歌现场原味赏析聆听","公益免费场开放预约参加","方言唱腔韵味独特 安静聆听文化启蒙"],"detail":"白杨村山歌与奉贤山歌剧赏析以现场演唱与讲解结合的方式，带参与者聆听奉贤地方山歌的独特唱腔与韵味，赏析过程中会介绍山歌的由来、唱词特点与演唱方式，让大家在听懂的基础上，体会方言与旋律里的地方情感。活动设有公益免费场次，面向社区居民与亲子家庭开放，名额有限按预约安排，具体场次以预约页面为准。一个安静的下午，坐在台下听一段原汁原味的奉贤山歌，是难得放松的时刻；带孩子来听，也是一次生动的文化启蒙。赏析活动按场次排期，具体日期与时段以预约页面为准；公益场名额有限，约满即止。预约时看好场次时间，公益场名额有限建议尽早提交；到场后请安静就座，尊重台上演唱，带孩子来听可作文化启蒙。方言山歌韵味独特，带孩子来听","notice":"本活动为公益免费场，报名后请按时到场，入场后请保持安静、尊重演出；未成年人须由监护人陪同。退改规则：公益场请提前24小时取消，付费场按预约协议办理；具体以预约页面公示为准。请于开场前入场就座，演出期间请将手机调至静音，勿随意走动。预约前请仔","story":"山歌是田间地头唱出来的声音，奉贤山歌用当地方言传递着生活的喜怒哀乐。把这份来自田野的歌声搬上赏析舞台，是希望更多人愿意停下来，听一听家乡的声音。听懂一段山歌，也就听懂了一方水土的性情。那些唱词里的悲欢，是方言留给本地人共同的情感密码。"},{"id":"X004","name":"青溪老街、吴房村导览","cat":"行","subcat":"古村老街导览","form":"体验","subject":"商业类","verify":"预约场次核销","points":["青溪老街","吴房村","万景峰党群服务中心","星海 Physical AI Town 5 楼","庄行","四团"],"tags":["文旅线路","亲子","研学","企业定制","非遗","老字号","伴手礼","时令","文创"],"zones":["亲子研学","企业定制","伴手礼","非遗手作"],"price":68,"stock":15,"unit":"人","session":"每周六 09:00–11:30（每场 15 人）","subtitle":"走进青溪老街与吴房村的慢日子","points_sale":["老街古村深度步行导览讲解","跟着讲解看门道收获满满","适合亲子与团体出行游览"],"detail":"青溪老街与吴房村导览以步行方式带参与者走读奉贤的老街与乡村，沿途讲解街巷格局、老建筑与村落故事，导览不止于打卡，而是把街巷里的历史细节与生活方式讲给大家听，让人在从容漫步中读懂奉贤的另一面。导览按场次接待散客与团体，可结合亲子研学与企业团建定制路线，集合时间与名额以预约页面为准。周末和家人走在青石板的老街上，听讲解说起一砖一瓦的来历，寻常的散步也变得有意思起来。导览按周末与节假日排期，具体日期与时段以预约页面为准；雨天视情况调整，以当期通知为准。预约时按体力与兴趣选择路线，亲子与团队可说明需求；导览为步行活动，请穿舒适鞋履并按约定时间到集合点。漫步老街古村，听讲解细说街巷里的往事。展现本地特色","notice":"本导览为步行活动，请穿着舒适鞋履，注意防晒防雨；未成年人须由监护人陪同，团队出行请听从统一安排。退改规则：公益场请提前24小时取消，付费场按预约协议办理；具体以预约页面公示为准。集合地点以预约确认信息为准，请准时到达，迟到可能影响团队行程。","story":"青溪老街与吴房村承载着奉贤的市井与乡野记忆。导览的意义，是把这些安静存在的街巷村落重新讲述出来，让走在其中的人，能看见时间留在老建筑上的痕迹。慢慢走、细细看，老街古村才肯讲出它的故事。脚步放慢之后，那些被匆忙忽略的细节才逐一浮现。"},{"id":"X005","name":"神仙酒城工业文旅 + DIY 调酒","cat":"行","subcat":"工业文旅参访","form":"体验","subject":"商业类","verify":"预约场次核销","points":["星海 Physical AI Town 5 楼","四团","万景峰党群服务中心","青溪老街","吴房村","庄行"],"tags":["文旅线路","研学","企业定制","亲子","非遗","老字号","伴手礼","时令","文创"],"zones":["亲子研学","企业定制","非遗手作","伴手礼"],"price":128,"stock":10,"unit":"人","session":"每周日 13:30–16:00（每场 10 人）","subtitle":"走进酒城调一杯专属的风味饮品","points_sale":["酒城生产线实地可参访学习","DIY调酒亲自动手调制一杯","研学团建两相皆宜有趣"],"detail":"神仙酒城工业文旅与 DIY 调酒把参观与动手结合起来，先带参与者了解本地酿酒的工艺流程，再进入调酒体验环节，参访部分展示从原料到成品的各个环节，调酒部分则在指导下完成一杯属于自己的风味饮品，寓知识于体验。活动按场次接待研学团体与企业客户，可结合团建定制内容，集合时间、名额与年龄限制以预约页面为准。研学团队走进酒城，把课本里的发酵知识变成眼前的实景；企业团建时，一杯亲手调制的饮品也是很好的破冰话题。活动按工作日与周末分场排期，具体日期与时段以预约页面为准；部分环节对年龄有要求，报名前请确认。预约时确认年龄与环节要求，研学团队可提前说明内容；参访听从引导，调酒仅限成年人，未成年人可参与无酒精体验。","notice":"参访须听从现场引导，生产区域请勿随意触碰设备；饮酒环节仅限成年人参与，未成年人可参与无酒精体验。退改规则：公益场请提前24小时取消，付费场按预约协议办理；具体以预约页面公示为准。请携带有效证件并按预约时段到场，参观区域请听从现场引导。购买前","story":"把工厂变成课堂，是工业文旅颇具吸引力的地方。神仙酒城把酿造的工艺流程向参与者打开，让大家亲眼看见一瓶酒是如何诞生的，再亲手调出一杯专属风味，把知识变成可以带走的体验。看见工艺、亲手调制，知识就这样变成了难忘的体验。"},{"id":"X006","name":"奉贤博物馆 + 非遗展厅讲解","cat":"行","subcat":"场馆讲解","form":"体验","subject":"公益类","verify":"预约场次核销","points":["万景峰党群服务中心","星海 Physical AI Town 5 楼","青溪老街","吴房村","庄行","四团"],"tags":["非遗","研学","亲子","文旅线路","老字号","伴手礼","时令","文创","手作"],"zones":["非遗手作","亲子研学","伴手礼","企业定制"],"price":0,"stock":25,"unit":"人","session":"每周三、周六 09:30–11:00（每场 25 人）","subtitle":"听讲解读懂奉贤非遗的生动故事","points_sale":["博物馆展厅深度讲解有收获","公益免费场开放预约参加","展品脉络系统梳理 一次参观看懂非遗"],"detail":"奉贤博物馆与非遗展厅讲解以展厅实物为依据，为参与者梳理奉贤的历史脉络与非遗项目的来龙去脉，讲解把展品背后的工艺与故事串联起来，帮助大家在有限时间里看得更明白、记得更牢，是一次有收获的参观。活动设有公益免费场次，面向亲子家庭与研学团队开放，需提前预约并在约定时间到场，名额以预约页面为准。带孩子走进博物馆，听讲解把一件件展品讲活，比走马观花更能留下印象；研学团队也可把它作为课程的实地一环。讲解按场次排期，具体日期与时段以预约页面为准；公益场名额有限，约满即止，馆方安排如有调整以当期通知为准。预约时按场次选择，馆方安排如有调整以通知为准；参观请遵守场馆规定、勿触摸展品，带孩子来听能把展品讲得更明白。","notice":"本活动为公益免费场，报名后请按时到场，参观时请遵守场馆规定、勿触摸展品；未成年人须由监护人陪同。退改规则：公益场请提前24小时取消，付费场按预约协议办理；具体以预约页面公示为准。请携带有效证件入馆，按约定时间到集合点，讲解期间请跟随队伍。","story":"博物馆里的展品如果没人讲解，常常只是安静的陈列。把奉贤的非遗项目通过讲解串成一条线索，是希望参观者能看见技艺背后的人与生活，让一次参观变成真正的理解。把展品讲成活的故事，参观才真正变成理解。当技艺与人的生活被连在一起，展厅里的物件便有了温度。"},{"id":"X007","name":"奉贤非遗一日套餐","cat":"行","subcat":"组合线路套餐","form":"体验","subject":"商业类","verify":"预约场次核销","points":["星海 Physical AI Town 5 楼","青溪老街","吴房村","庄行","万景峰党群服务中心","四团"],"tags":["文旅线路","研学","企业定制","亲子","手作","非遗","老字号","伴手礼","时令"],"zones":["亲子研学","企业定制","非遗手作","伴手礼"],"price":198,"stock":16,"unit":"人","session":"每周六 09:30–16:30 一日行程（每场 16 人）","subtitle":"一天走遍奉贤非遗的手作导览游","points_sale":["手作导览多体验串联成一线","一日行程一次预约全搞定","适合团建与深度游玩体验"],"detail":"奉贤非遗一日套餐把手作、导览与赏析等体验串联成一条完整线路，让参与者在一天之内集中感受奉贤非遗的多个侧面，行程在点位之间合理衔接，兼顾体验深度与节奏舒适度，既有动手环节，也有听讲解与看展的内容，丰富而不赶场。套餐按主题与人数提供多种组合，可结合亲子研学与企业团建需求调整，具体线路、集合时间与名额以预约页面为准。外地亲友来奉贤，用一天套餐安排得妥妥当当；企业团建时，一条串联多个点的线路也让活动更有整体感。套餐按周末与工作日排期，具体日期与时段以预约页面为准；线路涉及跨点位移动，出行时间以当期通知为准。预约时按人数与主题选套餐，团建研学可提前定制；行程涉及跨点位移动，请穿舒适鞋履并留意当期通知。","notice":"本套餐涉及多个点位间的移动，请穿着舒适鞋履并按时集合；未成年人须由监护人陪同，退改按预约规则执行。退改规则：公益场请提前24小时取消，付费场按预约协议办理；具体以预约页面公示为准。线路按当日交通情况可能微调，请保持手机畅通以便工作人员联系。","story":"奉贤的非遗散落在各个点位，单独看各有精彩。一日套餐把它们串成一条线，是希望给时间有限的人一个完整而有节奏的体验，让一天的时间，装下尽可能多的奉贤印象。一天串起的多个侧面，拼成了关于奉贤的完整印象。这条线路把分散的文化点连成一线，也让深度体验变得轻松可行。"},{"id":"F009","name":"奉贤红糖桂花糕","cat":"吃","subcat":"糕点","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["老字号","伴手礼","非遗","文创","亲子","时令","手作"],"zones":["伴手礼","企业定制","非遗手作","亲子研学"],"price":48,"stock":200,"unit":"盒","session":"","subtitle":"传统糕点，甜而不腻的佳节佳果","points_sale":["传统手工制作，原味桂花香浓","糕点体积小巧，易于携带","适合节庆送礼与亲子品尝"],"detail":"奉贤红糖桂花糕采用本地上等糯米粉与天然桂花酿制而成，外皮微脆内软，入口甜而不腻，是传统节庆的必备糕点。每块均采用手工包装，确保新鲜与口感。","notice":"本品为常温食品，请置于阴凉干燥处保存，开封后请冷藏并尽快食用完毕。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。","story":"红糖桂花糕是奉贤民间节令糕点，以糯米粉、红糖与本地桂花为原料，经筛粉、入模、蒸制等工序手工做成。蒸熟的糕体色泽红亮、松软微甜，桂花清香在热气里慢慢散开。逢年过节，家家蒸上一屉，既是待客点心，也是走亲访友的伴手礼。一块小小的桂花糕，藏着奉贤人对节令与日子的朴素讲究。"},{"id":"F010","name":"奉贤松花团子","cat":"吃","subcat":"米面糕点","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["时令","手作","非遗","伴手礼","亲子","研学"],"zones":["伴手礼","非遗手作","亲子研学"],"price":32,"stock":120,"unit":"盒","session":"","subtitle":"松花裹着的清甜老点心","points_sale":["糯米粉外皮裹松花粉清香软糯","豆沙黑芝麻两种内馅甜而不腻","时令手作现包现蒸数量有限"],"detail":"奉贤松花团子是江南水乡流传已久的传统米面点心，以水磨糯米粉为皮，外皮滚上一层金黄松花粉，内馅多用绵细豆沙或黑芝麻，上锅蒸熟后软糯微韧，咬开有松花粉特有的清香气，甜度适中不腻口。团子按甜馅分款，一盒装多枚，适合早餐、茶点与节庆走访。清明前后与换季时节是传统尝味期，现做现发，建议收到后隔水回蒸食用。挑选时以皮色匀净、捏之柔软有弹性者为佳；冷链或短保包装请尽快食用。","notice":"本品为短保糕点，常温阴凉处可短期存放，冷藏可延缓变质，食用前隔水回蒸口感更佳；如出现异味请勿食用。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。","story":"松花粉采自本地马尾松，晒干筛细后滚在新出锅的团子上，是江南人用山林草木调味的老办法。一辈辈主妇在灶间揉粉、包馅、上笼，把节令的清香裹进糯米皮里。一颗松花团子，藏着水乡人对清淡甜味的讲究。"},{"id":"H004","name":"奉贤本地米酒甜酿","cat":"喝","subcat":"酿造米酒","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["老字号","伴手礼","非遗","时令","文创"],"zones":["伴手礼","非遗手作"],"price":58,"stock":100,"unit":"瓶","session":"","subtitle":"微甜温润的本地酿香","points_sale":["本地糯米传统甜酒曲慢酿而成","口感微甜落口温润不上头","瓶装便于馈赠居家常备皆宜"],"detail":"奉贤本地米酒甜酿以本地糯米为原料，经浸米、蒸饭、拌曲、发酵后压滤而成，酒液乳白微黄，米香与酒香交融，入口微甜醇厚，度数较低，适合温饮或佐餐，是江南水乡待客与节令酿造的传统风味。产品按甜度与陈期分款，瓶装密封便于携带与存放。冬季温热后饮用最暖身，夏季冷藏亦可；开瓶后请密封避光保存。挑选时看酒体是否清亮、有无明显酸败味，随附饮用建议以标签为准。","notice":"本品含微量酒精，未成年人请勿饮用，酒后请勿驾车；须避光密封保存，远离火源与高温。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。开瓶后建议尽快饮用，未饮完请盖紧瓶盖。","story":"水乡水网密布，稻米充裕，酿酒的手艺便在农家灶间代代相传。糯米在酒曲的作用下慢慢糖化发酵，时间把清甜与酒香沉淀进瓶中。一碗温热的自酿米酒，是本地人招待至亲好友的实在心意。"},{"id":"H005","name":"本地黄豆酱油系列","cat":"喝","subcat":"酿造调味","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["老字号","非遗","伴手礼","手作","家用"],"zones":["伴手礼","企业定制"],"price":46,"stock":120,"unit":"瓶","session":"","subtitle":"日晒夜露酿出的咸鲜","points_sale":["黄豆小麦传统酿造周期更长","色泽红亮咸鲜回甘适合家常","生抽老抽分款凉拌炒菜皆宜"],"detail":"奉贤本地黄豆酱油系列沿用传统酿造工艺，以黄豆、小麦与食盐为基，经制曲、晒露、发酵与淋油多道工序慢慢酿熟，酱香醇厚、色泽红亮，入口咸鲜带回甘，分生抽与老抽两款：生抽宜凉拌蘸食，老抽宜红烧上色。产品为常温耐储调味品，全年可供应，瓶装便于家庭常备与礼赠。开封后请盖紧瓶盖置于阴凉处，取用保持干燥洁净。挑选时按烹饪用途选款，查看配料表与生产日期，酿造酱油香气自然、层次丰富。","notice":"本品为酿造调味品，常温避光保存，开封后请盖紧瓶盖并尽快食用；取用请使用洁净干燥器具，避免混入生水。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。","story":"老酱油靠的是日晒夜露的耐心，酱缸在晒场上度过整个发酵季，微生物与日光把黄豆的鲜味一点点逼出来。守缸的匠人凭经验看色泽、闻酱香，直到油体成熟。一瓶好酱油，是时间和阳光共同酿出的家常味道。"},{"id":"H006","name":"橘子花茶果饮","cat":"喝","subcat":"花果茶饮","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["时令","文创","伴手礼","亲子","手作"],"zones":["伴手礼","亲子研学","非遗手作"],"price":38,"stock":150,"unit":"盒","session":"","subtitle":"橘香馥郁的一杯时令花果","points_sale":["本地橘皮与鲜花干花拼配","汤色清亮果香自然不齁甜","独立小包装办公居家方便冲泡"],"detail":"橘子花茶果饮以本地橘皮为主料，搭配干花与少量果干拼配，经晾晒、筛选、分装成独立茶包，冲泡后汤色浅金，橘皮清香与花香自然舒展，口感清润微甘，不含过多添加，适合日常饮水之外的温和佐饮。产品为干燥花果制品，全年可供应，独立小包便于控制用量与携带。开封后请密封防潮，建议在保质期内饮用；冲泡前看原料是否干燥无霉变，沸水冲泡加盖焖片刻风味更佳。","notice":"本品为代用花果茶，非药品，不能替代药物治疗；孕妇、哺乳期及特殊体质者饮用前请咨询专业人士。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。隔夜茶汤请勿饮用。","story":"奉贤乡间秋冬收橘，橘皮洗净晒干，就是厨房里常备的清香材料。把橘皮与鲜花搭成一包，是本地人家把节令风味留住的小巧思。一杯橘花茶泡开，屋里便有了秋天淡淡的香气。"},{"id":"H007","name":"本地米糕米糊","cat":"喝","subcat":"谷物冲调","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["手作","伴手礼","老字号","亲子","时令"],"zones":["伴手礼","亲子研学"],"price":42,"stock":130,"unit":"袋","session":"","subtitle":"谷物慢磨的温润口粮","points_sale":["本地稻米炒制后慢磨成粉","温水冲调顺滑米香浓郁","袋装独立小份早餐加餐皆宜"],"detail":"本地米糕米糊选用本地稻米，经炒制、研磨、细筛制成谷物冲调粉，米香浓郁、口感顺滑，温水或热奶冲调即可饮用，可按口味加糖或搭配坚果，适合早餐、加餐与老人小孩食用。产品按净含量分袋装，内部分份便于取用与储存。干燥制品全年可供应，开封后请密封防潮并在保质期内饮用。挑选时看粉质是否细腻均匀、有无焦苦味；冲调先以少量温水化开再加热水，不易结块。","notice":"本品为谷物冲调食品，请置于阴凉干燥处防潮防虫，开封后密封保存；对稻米过敏者慎用。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。","story":"稻米是水乡的根基，把米炒熟磨粉，是早年没有面点时顾家饱腹的智慧。翻炒时火候要稳，磨粉要细，冲出来才够顺滑。一袋米米糊里，装着本地谷物朴实扎实的香气。"},{"id":"H008","name":"本地紫苏饮","cat":"喝","subcat":"草本饮品","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["时令","手作","非遗","文创","伴手礼"],"zones":["非遗手作","伴手礼"],"price":35,"stock":120,"unit":"瓶","session":"","subtitle":"清暑开胃的草本清香","points_sale":["本地紫苏叶鲜萃调配","清爽解腻夏日冰镇更佳","瓶装佐餐聚餐皆宜"],"detail":"本地紫苏饮以本地新鲜紫苏叶为主要原料，经清洗、萃取与调配制成，色泽淡红，入口有紫苏特有的辛香与清润感，酸甜平衡、解腻开胃，冷藏后饮用尤为清爽，是夏日佐餐与聚会的风味饮品。产品为瓶装饮品，开封后须冷藏并尽快饮用，未开封可常温避光存放。挑选时看瓶身是否完好、有无胀瓶与异味；饮用前摇匀，儿童请在成人指导下开启。","notice":"本品为含糖果味饮品，开封后请冷藏并在短期内饮用完毕，出现胀瓶、异味请勿饮用；对紫苏等草本过敏者慎用。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。","story":"紫苏是江南菜园边常见的香草，叶片搓开一股清凉辛香，本地人家常拿来去腥、拌菜、泡茶。把它做成一瓶可以带走的饮品，是把菜园里的本地味道装进瓶中。夏天冰镇一口，清透开胃。"},{"id":"H009","name":"草头干与干菜焖香饮","cat":"喝","subcat":"腌菜风味","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["老字号","时令","伴手礼","手作","家用"],"zones":["伴手礼","企业定制"],"price":40,"stock":100,"unit":"袋","session":"","subtitle":"老灶头的江南腌香","points_sale":["农家日晒腌制咸香有韧劲","炖肉焖笋煮面百搭下饭","袋装密封便于储存馈赠"],"detail":"草头干与干菜是江南农家经晾晒、腌制、堆藏制成的家常腌菜，口感咸香有韧劲，适合炖肉、焖笋、煮面与做配菜，咸鲜中带一股发酵的醇厚香气，是本地人家冬天囤存的家常味道。产品为干燥腌制品，袋装密封便于储存与携带，全年分批次供应。开封后请密封防潮、避免生虫，取用保持干燥洁净。挑选时看菜色是否自然、气味是否纯正，过咸者可先浸泡漂洗后再用。","notice":"本品为腌制干燥蔬菜，含盐分，常温避光保存，开封后密封防潮；高血压及需控盐人群请适量食用。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。","story":"江南人惜物，鲜菜吃不完便晒成干、腌成菜，留到冬日下锅。一坛干菜配一块肉，炖得酥香入味，是老灶头上最下饭的滋味。把节令鲜菜存进袋子，是水乡人过日子的节俭与智慧。"},{"id":"H010","name":"本地冰糖菊花茶","cat":"喝","subcat":"草本茶饮","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["手作","伴手礼","亲子","文创","时令"],"zones":["伴手礼","亲子研学"],"price":36,"stock":140,"unit":"盒","session":"","subtitle":"清润下火的甘香一杯","points_sale":["杭白菊搭配冰糖片独立包","汤色淡黄甘香不苦涩","办公居家日常冲泡方便"],"detail":"本地冰糖菊花茶以干燥菊花搭配冰糖片分装成独立小包，冲泡后汤色淡黄、菊香清雅，入口甘润微甜，适合用眼较多、日常饮水清淡的人群作为温和佐饮。产品为干燥花品制品，全年可供应，独立小包便于携带与控制用量。开封后请密封防潮避光，建议在保质期内饮用；沸水冲泡加盖焖几分钟，可依口味续水。对菊花等草本过敏者请先少量尝试。","notice":"本品为代用茶，非药品，不能替代药物治疗；孕妇、哺乳期及特殊体质者饮用前请咨询专业人士。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。隔夜茶汤请勿饮用。","story":"菊花在本地花田成片种植，霜降前后采摘，晒干后花形完整、香气清雅。配一块冰糖，是江南人留给自己的一杯清淡甘润。花农从采花到晾晒的每一步，都为留住这一杯清透。"},{"id":"C006","name":"土布手缝棉麻收纳袋","cat":"穿","subcat":"土布家居织品","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["非遗","手作","文创","伴手礼","亲子研学"],"zones":["非遗手作","伴手礼","亲子研学"],"price":58,"stock":90,"unit":"件","session":"","subtitle":"土布缝成的日常收纳","points_sale":["庄行土布老织机手织面料","手缝包边结实耐用容量足","随身购物收纳一物多用"],"detail":"土布手缝棉麻收纳袋以庄行土布为面料，沿用手工裁剪与缝合，布面带手工织造的条纹肌理，厚实挺括、透气耐磨，袋型容量适中，可用于收纳杂物、随身购物或作为文创礼袋，兼顾实用与地方手作质感。产品为常规纺织品，全年可供应，部分纹样按批次制作。首次使用前建议冷水轻柔洗涤，避免暴晒与高温烘干；手工织品轻微缩水与色差属正常现象。挑选时按用途选尺寸，检查缝线与包边是否牢固。","notice":"本品为棉麻质地，首次使用前建议冷水轻柔洗涤，避免暴晒与高温烘干，轻微缩水与色差属手工织造正常现象。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。","story":"土布先是织成，再由裁缝一针一线缝成袋子，布的用途在双手之间延展。一只收纳袋朴素耐用，装的是零碎日常，也是老织机与针线留下的手作温度。"},{"id":"C007","name":"竹编手作小提篮","cat":"穿","subcat":"竹编器用","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["非遗","手作","文创","亲子","伴手礼"],"zones":["非遗手作","伴手礼","亲子研学"],"price":76,"stock":60,"unit":"件","session":"","subtitle":"篾丝编出的小巧器用","points_sale":["本地竹篾手工编织成型","提手结实可盛点心杂物","桌面陈设自用馈赠皆宜"],"detail":"竹编手作小提篮以本地竹篾经劈条、刮青、编织、收口多道工序做成，篾条细密、造型圆润，提手结实，可盛放点心、杂物或作为桌面陈设，是江南传统竹编技艺的小件日用器。产品因竹材纹理与手工编法不同，每件细节略有差异，属手作正常特点。竹编品全年可供应，日常请置于干燥处，避免长时间浸水与暴晒；可用软布擦拭保养，防虫防霉。挑选时看编织是否紧实、提手是否牢固、有无毛刺扎手。","notice":"本品为竹编制品，请避免长时间浸水与暴晒，可用柔软干布擦拭保养；细微色差与篾纹差异为天然材质特征。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。","story":"竹编是江南水乡的老手艺，一根竹子劈成宽窄均匀的篾丝，在匠人手中上下穿插，渐渐编成器形。小提篮虽不大，却藏着起底、编身、收口的完整工序。篾条在指尖交错，编成的是生活器用。"},{"id":"C008","name":"乡土刺绣手帕围巾","cat":"穿","subcat":"刺绣织品","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["非遗","手作","文创","伴手礼","亲子"],"zones":["非遗手作","伴手礼"],"price":68,"stock":80,"unit":"件","session":"","subtitle":"绣上乡土纹样的轻柔织物","points_sale":["本地纹样手工刺绣针脚细密","手帕围巾两用轻柔耐看","素净配色日常搭配好衬"],"detail":"乡土刺绣手帕与围巾以棉麻或丝织底布为料，按本地花卉、鸟兽纹样手工刺绣，针脚细密、配色素净，可作手帕、颈间围巾或包袋点缀，轻盈耐看，是带有地方纹样的手作织品。产品为常备文创品类，全年可供应，部分花型为限量手工款。洗涤建议冷水轻柔手洗、避免搓揉刺绣部位，晾干后低温熨烫；存放避免重压勾丝。挑选时按用途选规格，检查绣线是否平整、有无脱线。","notice":"本品为手工绣品，请冷水轻柔洗涤，避免搓揉刺绣部位与暴晒，存放时避免重压勾丝；内含细小配件，儿童使用须成人看护。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。","story":"本地女子从小跟着长辈学绣花，花鸟鱼虫在布面上慢慢成形。一针一线绣的是乡土熟悉的草木与生灵，把家乡的样子留在织物上。一方手帕、一条围巾，带着针线走过的细密温度。"},{"id":"C009","name":"草编草帽与草编挂饰","cat":"穿","subcat":"草编织物","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["非遗","手作","亲子","文创","时令"],"zones":["非遗手作","亲子研学","伴手礼"],"price":52,"stock":100,"unit":"件","session":"","subtitle":"麦草编织的夏日风物","points_sale":["麦草蒲草手工编织轻巧透气","草帽挂饰夏日出行日常点缀","天然草色纹理朴素耐看"],"detail":"草编草帽与草编挂饰以麦草、蒲草等柔韧草本材料经晾晒、软化、编织而成，帽型轻巧透气，挂饰可作包袋或墙面点缀，色泽自然、纹理朴素，是江南夏日常见的草编风物。产品为常规手作织品，全年可供应，夏季款式更为丰富。日常请置于干燥处，避免淋雨受潮与重压变形；受潮后阴凉处晾干，勿暴晒以防变脆。挑选时看编织是否均匀、帽带与挂绳是否牢固。","notice":"本品为草本编织品，请避免淋雨受潮与重压变形，受潮后阴凉处晾干，勿暴晒以防草丝变脆。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。","story":"麦收之后，剩余的麦草经挑选晾晒，便成了编织的材料。匠人把草条在指间盘绕交错，编成帽子、挂件等日用小物。一顶草帽遮住夏日阳光，一只挂饰留住乡间朴素的草色。"},{"id":"C010","name":"民间布艺香囊挂件","cat":"穿","subcat":"布艺香包","form":"实物","subject":"商业类","verify":"快递发货","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["非遗","手作","文创","亲子","伴手礼","时令"],"zones":["非遗手作","伴手礼","亲子研学"],"price":39,"stock":150,"unit":"件","session":"","subtitle":"填着草本香的小布囊","points_sale":["棉布手缝囊体造型精巧","内填草本香料清香随身","衣襟包袋挂件节庆好礼"],"detail":"民间布艺香囊挂件以彩色棉布裁片缝制成各式小囊，内填本地草本香料与棉絮，挂在衣襟、包袋或车内，散发清淡草本香气，外形小巧喜庆，是端午与节令常见的手作小物。产品为常备文创品类，全年可供应，节令前后款式更为丰富。香囊为布艺填充件，避免沾水与重压；香气随时间渐淡，可在阴凉处通风后再用。挑选时看缝线是否牢固、填充是否均匀、挂绳是否结实。","notice":"本品为布艺香囊，请避免沾水与重压，内填草本香料，对草本过敏者慎用；内含细小配件，儿童佩戴须成人看护。退改规则：未发货可申请退款，已发货请签收后按平台规则处理。","story":"香囊是江南民间的节令小物，缝一只小布囊，填上晒干的香草，挂在身上驱蚊辟秽。布面绣的是吉祥纹样，囊里装的是田野草木的香气。一只小小香囊，藏着民间过节的讲究。"},{"id":"X008","name":"土布纺织研学体验","cat":"行","subcat":"非遗手作体验课","form":"体验","subject":"公益类","verify":"预约场次核销","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["非遗","亲子","研学","手作","文旅线路"],"zones":["非遗手作","亲子研学"],"price":0,"stock":20,"unit":"人","session":"每周日 10:00–11:30（每场 20 人）","subtitle":"上一次老织机的纺织课","points_sale":["认识老织机与纺纱织布流程","亲子协作完成一块小布样","公益免费场开放名额预约"],"detail":"土布纺织研学体验面向亲子家庭与研学团队，先由讲解介绍土布历史与纺纱、浆纱、织造的基本流程，再在指导下认识老织机、尝试简单的织布操作，完成一小块可带走的布样。课程讲解与实操结合，名额有限按预约先后安排，具体场次以预约页面为准。公益免费场面向社区与亲子开放，建议监护人陪同；到场后先听讲解再动手，安全须知以现场说明为准。","notice":"本体验课为公益免费场，报名后请按时到场，如不能前往请提前取消；未成年人须由监护人全程陪同。退改规则：公益场请提前 24 小时取消，付费场按预约协议办理；具体以预约页面公示为准。","story":"土布纺织曾是家家户户的生计，如今老织机收进工坊与课堂。把纺织过程拆成孩子能上手的步骤，让一小块布样在指间织成，是为了让这门手艺被下一代看见、记住。"},{"id":"X009","name":"剪纸盘扣手作课","cat":"行","subcat":"非遗手作体验课","form":"体验","subject":"商业类","verify":"预约场次核销","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["非遗","手作","亲子","研学","文创"],"zones":["非遗手作","亲子研学","企业定制"],"price":78,"stock":12,"unit":"人","session":"每周六 14:00–16:00（每场 12 人，含材料）","subtitle":"剪一剪盘一盘的手作课","points_sale":["剪纸与盘扣两项手作体验","老师分步指导零基础可上手","作品当日可带走留作纪念"],"detail":"剪纸盘扣手作课把两项民间手工艺结合：先学习剪纸的基本折剪手法，完成一张吉祥题材小剪纸；再学习盘扣的盘绕与成型，做成一枚可佩戴的盘扣饰品。课程由老师分步指导，材料现场提供，作品当日可带走。工坊按场次接待个人、亲子与团体，可结合企业团建定制内容，名额与排期以预约页面为准。预约时按参与人数选择场次，团建可提前说明定制需求；建议穿便于活动的衣物并准时到场。","notice":"报名后请按时到场，材料由工坊提供，作品可带走；如需取消请提前告知，未成年人须由监护人陪同。退改规则：公益场请提前 24 小时取消，付费场按预约协议办理；具体以预约页面公示为准。使用剪刀请注意安全。","story":"剪纸与盘扣都是针线剪刀之间的手上功夫，一个在红纸上下剪，一个在丝线间盘绕。把两门手艺放进同一堂课，让人在动手之间体会民间工艺的灵巧与耐心。"},{"id":"X010","name":"奉贤农产品采摘与研学游","cat":"行","subcat":"农业研学线路","form":"体验","subject":"商业类","verify":"预约场次核销","points":["星海 Physical AI Town 5 楼","万景峰党群服务中心","青溪老街","吴房村","庄行","四团"],"tags":["亲子","研学","文旅线路","时令","非遗"],"zones":["亲子研学","文旅线路"],"price":108,"stock":16,"unit":"人","session":"每周六 09:30–12:00（每场 16 人，季节随果品调整）","subtitle":"走进田间的一节农业课","points_sale":["当季果品田间采摘体验","了解农事节气与本地物产","亲子研学团体均可报名"],"detail":"奉贤农产品采摘与研学游按当季果品安排，带领参与者走进本地果园或农田，了解作物生长与农事节奏，体验采摘、分选与称重，并听讲解农产品与本地饮食、节令之间的关联。线路随产季调整果品内容，集合时间与名额以预约页面为准。活动涉及田间步行，请穿舒适鞋履并注意防晒防雨；未成年人须由监护人陪同，团队出行听从统一安排。","notice":"本活动为户外农业研学，请穿着舒适鞋履并注意防晒防雨；未成年人须由监护人陪同，采摘果品以现场规则为准。退改规则：公益场请提前 24 小时取消，付费场按预约协议办理；具体以预约页面公示为准。","story":"奉贤的果园与农田是本地风味的源头，把课堂搬到田间，让人看见一颗果实从开花到采摘的全过程。跟着农人识节气、辨作物，是最朴素也最生动的乡土教育。"}];
+var state = {view:'home', cat:'吃', sub:'全部', book:'全部', q:'', searchCat:null, orderTypeTab:'全部', orderStatus:'全部'};
+var curDetailId=null, addrEditId=null;
+var CHANS = [['吃','吃','时令风物','#D8402C','#B72212'],['喝','喝','草本茶饮','#E5A93A','#C9821A'],
+             ['穿','穿','土布织品','#7E6A4E','#574734'],['行','行','手作体验','#3E8E6E','#256B50']];
+var ZONES = [['非遗手作','亲手试一试的传统技艺','手'],['伴手礼','走访亲友的贴心心意','礼'],
+             ['亲子研学','带孩子一起认识奉贤','学'],['企业定制','团建与员工福利方案','企']];
+var FIRST8 = ['X007','X001','X002','F001','F005','F006','C001','C004'];
+
+function byId(id){ return SKUS.filter(function(s){return s.id===id;})[0]; }
+function priceText(s){ return s.price===0 ? '0 <small>免费预约</small>' : '¥'+s.price+(s.form==='实物'?' <small>/'+s.unit+'</small>':''); }
+function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function fake(t){ alert(t); }
+
+/* ===== 本地账号 / 一人一档 / 购物车（样机前端模拟，不接后端） ===== */
+var LS_ACCOUNTS='feiyi_accounts_v1', LS_SESSION='feiyi_session_v1';
+function lsGet(k,d){ try{ var v=localStorage.getItem(k); if(v==null) return d; var p=JSON.parse(v); return p==null?d:p; }catch(e){ return d; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function allAccounts(){ return lsGet(LS_ACCOUNTS,{}); }
+function saveAccounts(a){ lsSet(LS_ACCOUNTS,a); }
+function curPhone(){ return lsGet(LS_SESSION,null); }
+function curAccount(){ var p=curPhone(); var a=allAccounts(); return p&&a[p]?a[p]:null; }
+
+function maskPhone(p){ return p && p.length===11 ? p.slice(0,3)+'****'+p.slice(7) : p; }
+function maskName(n){ if(!n) return '—'; var f=n.charAt(0); return f+'**'; }
+function memberNo(phone){ var a=allAccounts(); var list=Object.keys(a).sort(); var idx=list.indexOf(phone)+1; return 'FY-2026-'+String(123+idx).padStart(6,'0'); }
+
+function getCart(phone){ var a=allAccounts(); if(!a[phone]) a[phone]={cart:[]}; if(!a[phone].cart) a[phone].cart=[]; saveAccounts(a); return a[phone].cart; }
+function cartCount(){ var a=curAccount(); if(!a) return 0; return (a.cart||[]).reduce(function(n,i){return n+(i.qty||1);},0); }
+function cartTotal(){ var a=curAccount(); if(!a) return 0; return (a.cart||[]).reduce(function(t,i){ var s=byId(i.id); if(!s) return t; return t+s.price*(i.qty||1); },0); }
+
+function toast(msg){
+  var t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); },2000);
+}
+
+function requireLogin(){
+  if(curAccount()) return true;
+  toast('请先登录后再操作');
+  setTimeout(function(){ goLogin(); },300);
+  return false;
+}
+
+/* 登录 / 注册 导航 */
+function goLogin(){ show('login'); }
+function goRegister(){ show('register'); }
+
+/* ===== 工作人员核销台（样机演示账号，正式版由 Coplar 后台建角色） ===== */
+var LS_STAFF='feiyi_staff_v1';
+var STAFF_ACCOUNTS={ 'staff01':{pwd:'fy2026',name:'核销员 · 施'}, 'staff02':{pwd:'fy2026',name:'核销员 · H'} };
+function curStaff(){ return lsGet(LS_STAFF,null); }
+function switchLoginTab(which){
+  document.getElementById('ltUser').classList.toggle('on', which==='user');
+  document.getElementById('ltStaff').classList.toggle('on', which==='staff');
+  document.getElementById('lgUserForm').style.display = which==='user'?'block':'none';
+  document.getElementById('lgStaffForm').style.display = which==='staff'?'block':'none';
+  document.getElementById('lgTitle').textContent = which==='staff'?'核销台登录':'登录';
+  document.getElementById('lgSub').textContent = which==='staff'?'工作人员专用 · 点位核销员':'一个手机号 = 一个账号 = 一份档案';
+}
+function staffLogin(){
+  var id=document.getElementById('stId').value.trim();
+  var pwd=document.getElementById('stPwd').value;
+  setErr('stIdErr',''); setErr('stPwdErr','');
+  if(!STAFF_ACCOUNTS[id]){ setErr('stIdErr','工号不存在'); return; }
+  if(STAFF_ACCOUNTS[id].pwd!==pwd){ setErr('stPwdErr','密码不正确'); return; }
+  lsSet(LS_STAFF, id);
+  toast('欢迎，'+STAFF_ACCOUNTS[id].name);
+  showStaff();
+}
+function staffLogout(){ lsSet(LS_STAFF,null); show('me'); }
+function openStaffEntry(){ if(curStaff()){ showStaff(); } else { switchLoginTab('staff'); show('login'); } }
+function allOrders(){
+  var accs=allAccounts(); var out=[];
+  Object.keys(accs).forEach(function(ph){ (accs[ph].orders||[]).forEach(function(o){ out.push(o); }); });
+  return out;
+}
+
+function showStaff(){ show('staff'); renderStaff(); }
+
+function staffOrderCard(od, matched){
+  var items=od.items.map(function(i){ return esc(i.name)+' ×'+i.qty; }).join('、');
+  var act='';
+  if(matched){
+    act='<div style="margin-top:10px"><button class="auth-btn primary" style="width:100%;padding:10px" onclick="confirmCheck(\''+od.no+'\')">确认核销</button></div>';
+  }
+  return '<div class="order-line">'+
+    '<div class="ol-top"><span>订单号 '+od.no+'</span><span class="ol-st">'+od.status+'</span></div>'+
+    '<div class="ol-mid"><div class="ol-i">'+items+'</div></div>'+
+    '<div class="ol-bot"><span style="font-size:11px;color:var(--ink2)">'+esc(od.shipType)+' · '+esc(od.name)+' '+esc(od.phone)+'<br>点位：'+esc(od.addr||'—')+'</span><span class="ol-amt">¥'+od.total+'</span></div>'+
+    act+'</div>';
+}
+
+function renderStaff(){
+  var body=document.getElementById('staffBody');
+  var sid=curStaff();
+  if(!sid){ show('login'); switchLoginTab('staff'); return; }
+  var staff=STAFF_ACCOUNTS[sid];
+  var orders=allOrders();
+  var pending=orders.filter(function(o){return ['待核销','待自提','已预约'].indexOf(o.status)>=0;});
+  var done=orders.filter(function(o){return o.status==='已核销';});
+  body.innerHTML=
+    '<div class="staff-head">'+
+      '<div><div class="sh-name">'+staff.name+'</div><div class="sh-sub">工号 '+sid+'</div></div>'+
+      '<div class="staff-stats">'+
+        '<div class="ss"><b>'+pending.length+'</b><div>待核销</div></div>'+
+        '<div class="ss"><b>'+done.length+'</b><div>已核销</div></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="ord-card"><h4>核销码核对</h4>'+
+      '<div class="scan-row"><input id="checkCode" placeholder="6 位核销码 / 粘贴 FY|HX|…" onkeydown="if(event.key===\'Enter\')checkByCode()"><button class="code-btn" onclick="checkByCode()">核对</button></div>'+
+      '<div id="checkResult" style="margin-top:10px"></div>'+
+      '<button class="code-btn" style="width:100%;margin-top:10px" onclick="startScan()">📷 扫码核销</button>'+
+    '</div>'+
+    '<div class="ord-card"><h4>待核销订单（本机样机）</h4>'+(pending.length? pending.map(function(o){return staffOrderCard(o,false);}).join(''):'<div class="empty">暂无待核销订单</div>')+'</div>'+
+    '<div class="ord-card"><h4>已核销</h4>'+(done.length? done.map(function(o){return staffOrderCard(o,false);}).join(''):'<div class="empty">暂无已核销记录</div>')+'</div>'+
+    '<div style="padding:0 14px 20px"><button class="auth-btn" style="width:100%" onclick="staffLogout()">退出核销台</button></div>';
+}
+
+function parseCode(raw){
+  raw=(raw||'').trim();
+  var parts=raw.split('|');
+  if(parts.length>=4 && parts[0]==='FY'){ return {orderNo:parts[2], hx:parts[3]}; }
+  var m=raw.match(/^HX(\d{4})$/i);
+  if(m){ return {hx:'HX'+m[1], orderNo:null}; }
+  var m2=raw.match(/^(\d{4})$/);
+  if(m2){ return {hx:'HX'+m2[1], orderNo:null}; }
+  return null;
+}
+
+function findOrderByCode(parsed){
+  var orders=allOrders();
+  return orders.filter(function(o){
+    if(parsed.orderNo && o.no!==parsed.orderNo) return false;
+    if(parsed.hx && o.hx!==parsed.hx) return false;
+    return true;
+  })[0];
+}
+
+function checkByCode(){
+  var res=document.getElementById('checkResult');
+  var parsed=parseCode(document.getElementById('checkCode').value);
+  if(!parsed){ res.innerHTML='<div class="err">格式不对，请输入 HX 后 4 位或整串 FY|HX|…</div>'; return; }
+  var od=findOrderByCode(parsed);
+  if(!od){ res.innerHTML='<div class="err">没有找到对应订单，未产生核销</div>'; return; }
+  if(od.status==='已核销'){ res.innerHTML=staffOrderCard(od,false)+'<div class="note" style="margin-top:8px">已核销过 · '+esc(od.checkedBy||'')+' · '+esc(od.checkedAt||'')+'</div>'; return; }
+  if(od.status==='待确认收款'){ res.innerHTML=staffOrderCard(od,false)+'<div class="note" style="margin-top:8px">该单尚未确认收款，暂不可核销</div>'; return; }
+  if(od.status==='已取消'){ res.innerHTML='<div class="err">订单已取消，码已作废</div>'; return; }
+  res.innerHTML=staffOrderCard(od,true);
+}
+
+function startScan(){
+  if(!('BarcodeDetector' in window)){ toast('当前浏览器不支持扫码，请手动输入核销码'); return; }
+  var res=document.getElementById('checkResult');
+  res.innerHTML='<div class="note">正在调用相机（样机演示）… 浏览器不支持或无相机时，请手动输入核销码。</div>';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ res.innerHTML='<div class="note">相机不可用（样机演示），请手动输入核销码</div>'; return; }
+  var video=document.createElement('video'); video.autoplay=true; video.playsInline=true; video.style.width='100%';
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(stream){
+    video.srcObject=stream; res.insertBefore(video,res.firstChild);
+    var det=new BarcodeDetector({formats:['qr_code']});
+    var timer=setInterval(async function(){
+      try{
+        var codes=await det.detect(video);
+        if(codes&&codes.length){
+          clearInterval(timer); stream.getTracks().forEach(function(t){t.stop();});
+          document.getElementById('checkCode').value=codes[0].rawValue; checkByCode();
+        }
+      }catch(e){}
+    },800);
+  }).catch(function(){ res.innerHTML='<div class="note">相机不可用（样机演示），请手动输入核销码</div>'; });
+}
+
+function confirmCheck(no){
+  var sid=curStaff(); if(!sid){ toast('请先登录核销台'); return; }
+  var od=allOrders().filter(function(o){return o.no===no;})[0];
+  if(!od) return;
+  if(od.status==='已核销'){ toast('已核销过，不可重复'); return; }
+  if(od.status==='待确认收款'){ toast('尚未确认收款，暂不可核销'); return; }
+  if(['待核销','待自提','已预约'].indexOf(od.status)<0){ toast('当前状态不可核销'); return; }
+  var accs=allAccounts();
+  Object.keys(accs).forEach(function(ph){
+    (accs[ph].orders||[]).forEach(function(o){
+      if(o.no===no){ o.status='已核销'; o.checkedAt=new Date().toLocaleString('zh-CN',{hour12:false}); o.checkedBy=sid; }
+    });
+  });
+  saveAccounts(accs);
+  toast('核销成功');
+  renderStaff();
+}
+
+function setErr(id,msg){ var el=document.getElementById(id); if(el) el.textContent=msg||''; }
+
+function validPhone(p){ return /^1[3-9]\d{9}$/.test(p); }
+function validPwd(p){ return /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9_-]{6,20}$/.test(p); }
+
+function doLogin(){
+  var phone=document.getElementById('lgPhone').value.trim();
+  var pwd=document.getElementById('lgPwd').value;
+  var agree=document.getElementById('lgAgree').checked;
+  setErr('lgPhoneErr',''); setErr('lgPwdErr','');
+  var ok=true;
+  if(!validPhone(phone)){ setErr('lgPhoneErr','请输入 11 位有效手机号'); ok=false; }
+  if(!validPwd(pwd)){ setErr('lgPwdErr','密码 6–20 位，需含字母与数字'); ok=false; }
+  if(!agree){ toast('请先勾选同意《用户协议》《隐私政策》'); return; }
+  if(!ok) return;
+  var a=allAccounts();
+  if(!a[phone]){ toast('该手机号尚未注册，可先去注册'); setTimeout(goRegister,300); return; }
+  if(a[phone].pwd!==pwd){ toast('密码不正确，请核对后重试'); return; }
+  lsSet(LS_SESSION,phone);
+  toast('登录成功，欢迎回来');
+  show('me');
+}
+
+var codeTimer=0;
+function sendCode(){
+  var phone=document.getElementById('rgPhone').value.trim();
+  if(!validPhone(phone)){ setErr('rgPhoneErr','请输入 11 位有效手机号'); return; }
+  setErr('rgPhoneErr','');
+  var btn=document.getElementById('codeBtn'); var n=60;
+  btn.disabled=true; btn.textContent=n+'s 后重发';
+  codeTimer=setInterval(function(){ n--; if(n<=0){ clearInterval(codeTimer); btn.disabled=false; btn.textContent='获取验证码'; } else { btn.textContent=n+'s 后重发'; } },1000);
+}
+
+function doRegister(){
+  var name=document.getElementById('rgName').value.trim();
+  var phone=document.getElementById('rgPhone').value.trim();
+  var code=document.getElementById('rgCode').value.trim();
+  var pwd=document.getElementById('rgPwd').value;
+  var pwd2=document.getElementById('rgPwd2').value;
+  var group=document.getElementById('rgGroup').value;
+  var town=document.getElementById('rgTown').value;
+  var addr=document.getElementById('rgAddr').value.trim();
+  var agree=document.getElementById('rgAgree').checked;
+  var errs={};
+  ['rgNameErr','rgPhoneErr','rgCodeErr','rgPwdErr','rgPwd2Err','rgAddrErr'].forEach(function(i){ setErr(i,''); });
+
+  if(!/^[一-龥A-Za-z·]{2,20}$/.test(name)) errs.rgNameErr='姓名 2–20 字（中文或拼音）';
+  if(!validPhone(phone)) errs.rgPhoneErr='手机号 1[3-9] 开头共 11 位';
+  if(!/^\d{6}$/.test(code)) errs.rgCodeErr='请输入 6 位数字验证码';
+  if(!validPwd(pwd)) errs.rgPwdErr='密码 6–20 位，需含字母与数字';
+  if(pwd2!==pwd) errs.rgPwd2Err='两次输入的密码不一致';
+  if(addr.length<5) errs.rgAddrErr='请填写街道 + 详细地址（不少于 5 字）';
+  if(!agree){ toast('请先勾选同意《用户协议》《隐私政策》'); return; }
+
+  var a=allAccounts();
+  if(a[phone]){ toast('该手机号已注册，可直接登录'); setTimeout(goLogin,300); return; }
+
+  Object.keys(errs).forEach(function(k){ setErr(k,errs[k]); });
+  if(Object.keys(errs).length) return;
+
+  a[phone]={ name:name, phone:phone, pwd:pwd, group:group, town:town, addr:addr,
+    cart:[], fav:[], addresses:[], orders:[], created:Date.now() };
+  saveAccounts(a);
+  lsSet(LS_SESSION,phone);
+  toast('注册成功，已为你建档');
+  show('me');
+}
+
+var logoutArmed=false;
+function logout(){
+  if(!logoutArmed){ logoutArmed=true; toast('再点一次「退出登录」确认退出（购物车与收藏保留在本账号名下）'); setTimeout(function(){logoutArmed=false;},3000); return; }
+  lsSet(LS_SESSION,null); logoutArmed=false;
+  toast('已退出登录');
+  show('me');
+}
+
+/* 我的页渲染 */
+function renderMe(){
+  var acc=curAccount();
+  var out=document.getElementById('meLoggedOut'), inn=document.getElementById('meLoggedIn');
+  if(!acc){ out.classList.remove('hidden'); inn.classList.add('hidden'); return; }
+  out.classList.add('hidden'); inn.classList.remove('hidden');
+  document.getElementById('meName').textContent=maskName(acc.name);
+  document.getElementById('mePhone').textContent=maskPhone(acc.phone);
+  document.getElementById('meMember').textContent=memberNo(acc.phone);
+  var av=document.getElementById('meAvatar'); av.textContent=(acc.name||'贤').charAt(0);
+  var oc=getOrders(curPhone()).length;
+  document.getElementById('meOrderCount').textContent=oc+' 笔';
+  document.getElementById('meFavCount').textContent=getFav(curPhone()).length+' 件';
+  document.getElementById('meAddrCount').textContent=getAddresses(curPhone()).length+' 条';
+  document.getElementById('meBookCount').textContent=getOrders(curPhone()).filter(function(o){return o.orderType==='预约'&&o.status!=='已取消';}).length+' 场';
+}
+
+/* 购物车：加购 / 渲染 / 改量 / 结算 */
+function addToCart(id){
+  if(!requireLogin()) return;
+  var s=byId(id); if(!s) return;
+  if(s.subject==='公益类'){ toast('公益 0 元项目走预约，不进购物车'); return; }
+  var cart=getCart(curPhone());
+  var hit=cart.filter(function(i){return i.id===id;})[0];
+  if(hit){
+    if(hit.qty>=s.stock){ toast('库存只剩 '+s.stock+' 件'); return; }
+    hit.qty++;
+  } else {
+    cart.push({id:id, qty:1, checked:true});
+  }
+  saveCart(curPhone(), cart);
+  refreshBadge();
+  toast('已加入购物车 · 共 '+cartCount()+' 件');
+}
+function saveCart(phone, cart){ var a=allAccounts(); if(a[phone]){ a[phone].cart=cart; saveAccounts(a); } }
+
+function renderCart(){
+  var body=document.getElementById('cartBody');
+  var foot=document.getElementById('cartFoot');
+  var acc=curAccount();
+  if(!acc){ body.innerHTML='<div class="empty">请先登录后查看购物车</div>'; foot.style.display='none'; refreshBadge(); return; }
+  var cart=acc.cart||[];
+  if(!cart.length){
+    body.innerHTML='<div class="empty"><div style="font-size:40px">🛒</div><div style="margin-top:10px">购物车还是空的</div><div style="margin-top:6px;font-size:12px">去逛逛非遗好物吧</div><button class="auth-btn primary" style="width:140px;margin:14px auto 0" onclick="show(\'home\')">去逛逛</button></div>';
+    foot.style.display='none'; refreshBadge(); return;
+  }
+  body.innerHTML=cart.map(function(i,idx){
+    var s=byId(i.id); if(!s) return '';
+    return '<div class="cart-line">'+
+      '<div class="cb"><input type="checkbox" '+(i.checked?'checked':'')+' onchange="toggleItem('+idx+')"></div>'+
+      '<div class="cp"><img src="img/'+s.id+'.jpg?v=20261222f" alt=""></div>'+
+      '<div class="ci"><div class="cn">'+esc(s.name)+'</div>'+
+      '<div class="cs">'+esc(s.subcat)+' · '+s.verify+'</div>'+
+      '<div class="cr"><div class="pr">¥'+s.price+'</div>'+
+      '<div class="qty"><button onclick="changeQty('+idx+',-1)">−</button><b>'+i.qty+'</b><button onclick="changeQty('+idx+',1)">＋</button></div>'+
+      '</div></div></div>';
+  }).join('');
+  foot.style.display='flex';
+  document.getElementById('cartCount').textContent=cartCount();
+  document.getElementById('cartTotal').textContent='¥'+selectedTotal();
+  refreshBadge();
+}
+function selectedCart(){ var a=curAccount(); if(!a) return []; return (a.cart||[]).filter(function(i){return i.checked;}); }
+function selectedTotal(){ return selectedCart().reduce(function(t,i){var s=byId(i.id); return t+(s?s.price*i.qty:0);},0); }
+function toggleItem(idx){ var cart=getCart(curPhone()); cart[idx].checked=!cart[idx].checked; saveCart(curPhone(),cart); renderCart(); }
+function changeQty(idx,d){ var cart=getCart(curPhone()); var i=cart[idx]; var s=byId(i.id);
+  var n=i.qty+d;
+  if(n<1){ cart.splice(idx,1); }
+  else { if(n>s.stock){ toast('库存只剩 '+s.stock+' 件'); return; } i.qty=n; }
+  saveCart(curPhone(),cart); renderCart();
+}
+function checkout(){
+  if(!selectedCart().length){ toast('请先勾选要结算的商品'); return; }
+  openOrder();
+}
+
+/* ===== 订单：确认订单 / 收款码支付 / 订单列表 ===== */
+var PICK_POINTS = ['星海 Physical AI Town 5 楼','万景峰党群服务中心','青溪老街','吴房村','庄行','四团','柘林'];
+function getOrders(phone){ var a=allAccounts(); if(!a[phone]) a[phone]={orders:[]}; if(!a[phone].orders) a[phone].orders=[]; saveAccounts(a); return a[phone].orders; }
+function saveOrders(phone, orders){ var a=allAccounts(); if(a[phone]){ a[phone].orders=orders; saveAccounts(a); } }
+function genOrderNo(seq){ return 'FY2026' + String(100000+seq); }
+var orderDraft = null; // 待提交订单快照
+var orderDraftSession='';
+
+function openOrder(){
+  var sel=selectedCart();
+  if(!sel.length){ toast('请先勾选要结算的商品'); return; }
+  var acc=curAccount();
+  orderDraft = {
+    items: sel.map(function(i){ var s=byId(i.id); return {id:i.id, name:s.name, qty:i.qty, price:s.price, unit:s.unit, img:s.id, verify:s.verify, session:s.session, form:s.form, subject:s.subject}; }),
+    shipType: acc && (acc.town||acc.addr) ? '快递' : '自提',
+    pickPoint: (acc && acc.pickPoint) || PICK_POINTS[0],
+    name: acc ? acc.name : '',
+    phone: acc ? acc.phone : '',
+    addr: acc ? (acc.town+' '+acc.addr) : '',
+    remark: '',
+    orderType: sel.every(function(i){ var s=byId(i.id); return s&&s.form==='体验'; }) ? '预约' : '订单',
+    session: orderDraftSession || '',
+    subject: (function(){ var s=byId(sel[0].id); return s?s.subject:''; })()
+  };
+  var defAddr=getAddresses(curPhone()).filter(function(a){return a.isDefault;})[0];
+  if(defAddr){ orderDraft.name=defAddr.name; orderDraft.phone=defAddr.phone; orderDraft.addr=defAddr.town+' '+defAddr.detail; orderDraft.addrId=defAddr.addrId; }
+  orderDraftSession='';
+  renderOrder();
+  show('order');
+}
+function setShip(t){ orderDraft.shipType=t; renderOrder(); }
+function setPoint(p){ orderDraft.pickPoint=p; renderOrder(); }
+
+/* 立即购买/预约：临时单件进购物车并直接进确认订单页 */
+function buyNow(s){
+  var sel=document.getElementById('sessionSel');
+  orderDraftSession = sel ? sel.value : (s.session||'');
+  var cart=getCart(curPhone());
+  var hit=cart.filter(function(i){return i.id===s.id;})[0];
+  if(hit){ hit.qty=1; hit.checked=true; }
+  else { cart.push({id:s.id, qty:1, checked:true}); }
+  saveCart(curPhone(), cart); refreshBadge();
+  openOrder();
+}
+
+function renderOrder(){
+  var acc=curAccount();
+  var body=document.getElementById('orderBody'), foot=document.getElementById('orderFoot');
+  if(!orderDraft){ body.innerHTML='<div class="empty">订单信息缺失</div>'; foot.style.display='none'; return; }
+  var d=orderDraft;
+  var goodsTotal=d.items.reduce(function(t,i){return t+i.price*i.qty;},0);
+  var ship=d.shipType==='自提' ? 0 : '待定'; // 运费待定，暂不显 0 也不显具体金额
+  var shipLabel=d.shipType==='自提' ? '运费：0 元（自提）' : '运费：待定（到付）';
+  var itemsHtml=d.items.map(function(i){
+    return '<div class="ord-item"><div class="oi-p"><img src="img/'+i.img+'.jpg?v=20261222f" alt=""></div>'+
+      '<div class="oi-i"><div class="oi-n">'+esc(i.name)+'</div><div class="oi-s">'+esc(i.verify)+(i.session?' · '+esc(i.session):'')+'</div>'+
+      '<div class="oi-r"><div class="oi-pr">¥'+i.price+' × '+i.qty+'</div></div></div></div>';
+  }).join('');
+  var pointOpts=PICK_POINTS.map(function(p){ return '<option'+(p===d.pickPoint?' selected':'')+'>'+p+'</option>'; }).join('');
+  body.innerHTML =
+    '<div class="ord-card"><h4>收货方式</h4>'+
+    '<div class="ship-opt">'+
+      '<div class="so'+(d.shipType==='快递'?' on':'')+'" onclick="setShip(\'快递\')">📦 快递发货</div>'+
+      '<div class="so'+(d.shipType==='自提'?' on':'')+'" onclick="setShip(\'自提\')">📍 到点位自提</div>'+
+    '</div></div>'+
+    (d.shipType==='快递' ?
+      '<div class="ord-card"><h4>收货人信息（默认带档案，可改）</h4>'+
+      '<div class="fld"><label>姓名</label><input id="odName" value="'+esc(d.name)+'"></div>'+
+      '<div class="fld"><label>手机号</label><input id="odPhone" value="'+esc(d.phone)+'"></div>'+
+      '<div class="fld"><label>详细地址</label><input id="odAddr" value="'+esc(d.addr)+'"></div>'+
+      (getAddresses(curPhone()).length?'<div class="fld"><label>从地址簿选择</label>'+getAddresses(curPhone()).map(function(a){return '<button class="mini-btn" style="margin:0 6px 6px 0" onclick="chooseAddr(\''+a.addrId+'\')">'+esc(a.name)+' · '+esc(a.town)+(a.isDefault?'（默认）':'')+'</button>';}).join('')+'</div>':'<div class="note" style="padding:0">地址簿暂无地址，可在「我的 → 地址簿」新增；未选时沿用档案地址。</div>')+'</div>'
+      :
+      '<div class="ord-card"><h4>自提点</h4>'+
+      '<div class="fld"><label>选择点位</label><select id="odPoint" onchange="setPoint(this.value)">'+pointOpts+'</select></div>'+
+      '<div class="fld"><label>联系人 / 手机号</label><input id="odName" value="'+esc(d.name)+'"> <input id="odPhone" value="'+esc(d.phone)+'" style="margin-top:8px"></div></div>'
+    )+
+    '<div class="ord-card"><h4>商品清单</h4>'+itemsHtml+'</div>'+
+    '<div class="ord-card"><h4>备注（选填）</h4><div class="fld"><input id="odRemark" value="'+esc(d.remark)+'" placeholder="口味/备注/到店时间等"></div></div>'+
+    '<div class="ord-card"><div class="ord-total"><span>商品合计 '+d.items.reduce(function(n,i){return n+i.qty;},0)+' 件</span><span>¥'+goodsTotal+'</span></div>'+
+    '<div class="ord-total" style="margin-top:6px"><span>'+shipLabel+'</span><span>'+(ship===0?'¥0':'待定')+'</span></div></div>';
+  foot.style.display='flex';
+  document.getElementById('orderAmt').textContent='¥'+goodsTotal;
+}
+
+function submitOrder(){
+  var d=orderDraft; if(!d) return;
+  // 收货信息校验
+  var name=document.getElementById('odName').value.trim();
+  var phone=document.getElementById('odPhone').value.trim();
+  var addr=document.getElementById('odAddr')?document.getElementById('odAddr').value.trim():'';
+  if(!name){ toast('请填写收货人姓名'); return; }
+  if(!/^1[3-9]\d{9}$/.test(phone)){ toast('请填写有效 11 位手机号'); return; }
+  if(d.shipType==='快递' && addr.length<5){ toast('请填写完整收货地址（不少于 5 字）'); return; }
+  d.name=name; d.phone=phone; d.addr=d.shipType==='快递'?addr:d.pickPoint;
+  if(document.getElementById('odRemark')) d.remark=document.getElementById('odRemark').value.trim();
+  var goodsTotal=d.items.reduce(function(t,i){return t+i.price*i.qty;},0);
+  var acc=curAccount();
+  var orders=getOrders(curPhone());
+  var no=genOrderNo(orders.length+1);
+  var order={
+    no:no, createdAt:Date.now(), status:'待确认收款',
+    items:d.items, shipType:d.shipType, name:name, phone:phone, addr:d.addr,
+    remark:d.remark||'', total:goodsTotal, payTail:'',
+    orderType:d.orderType||'订单', session:d.session||'', subject:d.subject||''
+  };
+  orders.push(order); saveOrders(curPhone(),orders);
+  // 清掉已结算购物车项
+  var cart=getCart(curPhone());
+  var selIds=selectedCart().map(function(i){return i.id;});
+  cart=cart.filter(function(i){ return selIds.indexOf(i.id)<0; });
+  saveCart(curPhone(),cart); refreshBadge();
+  openPay(order);
+}
+
+function openPay(order){
+  var body=document.getElementById('payBody');
+  var amt=order.total;
+  body.innerHTML=
+    '<div class="note" style="margin:12px 14px 0">⚠ 样机演示 · 收款码待更换，请勿付款；正式上线将更换商户号原生微信支付。</div>'+
+    '<div class="qr-box">'+
+    '<img src="img/pay_qr.jpg?v=20261222f" alt="收款码">'+
+    '<div class="qr-amt">应付 ¥'+amt+'</div>'+
+    '<div class="qr-tip">扫码或长按识别下方收款码完成支付（样机演示收款码）<br>支付成功后点击「我已完成支付」提交，商家核对后进入待发货 / 待自提</div>'+
+    '</div>'+
+    '<div class="ord-card"><h4>支付凭证（样机）</h4>'+
+    '<div class="fld"><label>付款后 4 位尾号（必填）</label><input id="payTail" inputmode="numeric" maxlength="4" placeholder="银行卡/收款码后 4 位"><div class="err" id="payTailErr"></div></div>'+
+    '<div class="fld"><label>付款截图（选填，二期接入上传）</label><input type="file" disabled><div class="err" style="font-size:11px;color:var(--ink2)">截图上传为二期功能，样机可留空</div></div>'+
+    '</div>'+
+    '<div style="padding:0 14px 20px"><button class="auth-btn primary" onclick="confirmPay()">我已完成支付</button></div>';
+  show('pay');
+}
+function confirmPay(){
+  var tail=document.getElementById('payTail').value.trim();
+  var err=document.getElementById('payTailErr');
+  if(!/^\d{4}$/.test(tail)){ err.textContent='请填写 4 位数字尾号'; return; }
+  err.textContent='';
+  var orders=getOrders(curPhone());
+  var od=orders.filter(function(o){return o.status==='待确认收款';}).pop();
+  if(od){ od.payTail=tail; od.status='待确认收款'; }
+  saveOrders(curPhone(),orders);
+  renderPayDone(od);
+}
+
+/* 核销码：6 位 HX+4 位随机；内容 FY|HX|<订单号>|<核销码> */
+function genHxCode(){
+  var four=String(Math.floor(1000+Math.random()*9000));
+  return 'HX'+four;
+}
+function qrPayload(order){ return 'FY|HX|'+order.no+'|'+order.hx; }
+/* 用 qrcode-generator 把内容渲染成内联 SVG（白底黑码，Model2 纠错 M） */
+function qrSvg(content, size){
+  try{
+    var q=qrcode(0,'M'); q.addData(content); q.make();
+    var n=q.getModuleCount();
+    var cell=Math.max(2, Math.floor(size/n));
+    var pad=Math.max(2, Math.floor(cell*1.5));
+    var dim=cell*n+pad*2;
+    var rects=[];
+    for(var r=0;r<n;r++){ for(var c=0;c<n;c++){ if(q.isDark(r,c)){ rects.push('<rect x="'+(pad+c*cell)+'" y="'+(pad+r*cell)+'" width="'+cell+'" height="'+cell+'"/>'); } } }
+    return '<svg viewBox="0 0 '+dim+' '+dim+'" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" style="background:#fff"><g fill="#1f1a16">'+rects.join('')+'</g></svg>';
+  }catch(e){ return '<div style="color:var(--red);font-size:12px">二维码生成不可用，请凭人读码核销</div>'; }
+}
+/* 收款确认（样机演示入口：正式版由运营后台操作）：确认收款 → 出核销码 */
+function confirmReceipt(no){
+  var orders=getOrders(curPhone());
+  var od=orders.filter(function(o){return o.no===no;})[0];
+  if(!od) return;
+  if(!od.hx){ od.hx=genHxCode(); }
+  od.status = od.orderType==='预约' ? '待核销' : (od.shipType==='快递' ? '待发货' : '待自提');
+  saveOrders(curPhone(),orders);
+  toast('已确认收款，核销码已生成');
+  renderOrders();
+}
+function renderPayDone(order){
+  var body=document.getElementById('payBody');
+  body.innerHTML=
+    '<div class="pay-status">'+
+    '<div class="ps-ic">✅</div>'+
+    '<div class="ps-t">已提交，待商家确认收款</div>'+
+    '<div class="ps-d">订单号 '+order.no+'<br>付款尾号 ****'+order.payTail+' · 应付 ¥'+order.total+'<br>商家核对到账后将进入「待发货 / 待自提」，自提订单生成核销码</div>'+
+    '<button class="auth-btn primary" style="width:180px;margin-top:22px" onclick="showOrders()">查看我的订单</button>'+
+    '</div>';
+  show('pay');
+}
+
+function showOrders(){ show('orders'); renderOrders(); }
+
+function orderStatusGroup(o){
+  if(o.status==='已核销'||o.status==='已完成') return '已完成·已核销';
+  if(o.status==='已取消'||o.status==='退款中'||o.status==='已退款') return '已取消·退款';
+  return o.status;
+}
+function setOrderTypeTab(t){ state.orderTypeTab=t; renderOrders(); }
+function setOrderStatus(t){ state.orderStatus=t; renderOrders(); }
+function orderCard(o){
+  var items=o.items.map(function(i){ return esc(i.name)+' ×'+i.qty; }).join('、');
+  var subj=o.subject||(o.items[0]&&o.items[0].subject)||'';
+  var when=o.createdAt?new Date(o.createdAt).toLocaleString('zh-CN',{hour12:false}):'';
+  var extra='';
+  if(o.status==='待确认收款'){
+    extra='<div style="margin-top:8px"><button class="auth-btn primary" style="width:100%;padding:9px" onclick="confirmReceipt(\''+o.no+'\')">演示：确认收款并生成核销码</button></div>';
+  } else if(['待核销','待自提','已预约'].indexOf(o.status)>=0){
+    extra='<div style="margin-top:8px"><button class="auth-btn primary" style="width:100%;padding:9px" onclick="openTicket(\''+o.no+'\')">查看核销码</button></div>';
+  } else if(o.status==='待发货'){
+    extra='<div style="margin-top:8px"><button class="auth-btn primary" style="width:100%;padding:9px" onclick="shipDone(\''+o.no+'\')">演示：已发货并完成</button></div>';
+  } else if(o.status==='已核销'){
+    extra='<div style="margin-top:6px;font-size:11px;color:var(--ink2)">已核销 · '+esc(o.checkedBy||'')+' · '+esc(o.checkedAt||'')+'</div>';
+  } else if(o.status==='退款中'){
+    extra='<div style="margin-top:8px"><button class="mini-btn" onclick="refundDone(\''+o.no+'\')">演示：退款到账</button></div>';
+  }
+  if(['待确认收款','待核销','待自提','已预约'].indexOf(o.status)>=0){
+    extra+='<div style="margin-top:8px"><button class="mini-btn danger" onclick="cancelOrder(\''+o.no+'\')">'+(o.total>0?'申请退款 / 取消':'取消预约')+'</button></div>';
+  }
+  return '<div class="order-line">'+
+    '<div class="ol-top"><span>订单号 '+esc(o.no)+(o.valid===false?' · 已失效':'')+'</span><span class="ol-st">'+esc(o.status)+'</span></div>'+
+    '<div class="ol-mid"><div class="ol-i">'+items+(o.session?'<br><span style="color:var(--ink2);font-size:11px">场次：'+esc(o.session)+'</span>':'')+'</div></div>'+
+    '<div class="ol-bot"><span style="font-size:11px;color:var(--ink2)">'+esc(o.shipType||'')+' · '+esc(o.name||'')+' '+esc(o.phone||'')+'<br>'+esc(subj)+' · '+(o.orderType||'订单')+' · '+esc(when)+'<br>支付方式：'+(o.total===0?'公益 0 元':'线下收款码（演示）')+'</span><span class="ol-amt">¥'+o.total+'</span></div>'+
+    extra+'</div>';
+}
+function renderOrders(){
+  var body=document.getElementById('ordersBody');
+  var acc=curAccount();
+  if(!acc){ body.innerHTML='<div class="empty">请先登录后查看订单</div>'; return; }
+  var orders=getOrders(curPhone());
+  var typeTabs=['全部','实物订单','体验预约'];
+  var statusTabs=['全部','待确认收款','待核销','已完成·已核销','已取消·退款'];
+  var head='<div class="cat-tabs">'+typeTabs.map(function(t){return '<div class="cat-tab'+(t===state.orderTypeTab?' on':'')+'" onclick="setOrderTypeTab(\''+t+'\')">'+t+'</div>';}).join('')+'</div>'+
+    '<div class="chips">'+statusTabs.map(function(t){return '<div class="chip'+(t===state.orderStatus?' on':'')+'" onclick="setOrderStatus(\''+t+'\')">'+t+'</div>';}).join('')+'</div>';
+  var list=orders.filter(function(o){
+    if(state.orderTypeTab==='实物订单'&&o.orderType==='预约') return false;
+    if(state.orderTypeTab==='体验预约'&&o.orderType!=='预约') return false;
+    if(state.orderStatus!=='全部'&&orderStatusGroup(o)!==state.orderStatus) return false;
+    return true;
+  });
+  if(!list.length){
+    body.innerHTML=head+'<div class="empty"><div style="font-size:40px">📦</div><div style="margin-top:10px">还没有符合条件的订单</div><div style="margin-top:6px;font-size:12px">去逛逛非遗好物吧</div><button class="auth-btn primary" style="width:140px;margin:14px auto 0" onclick="show(\'home\')">去逛逛</button></div>';
+    return;
+  }
+  body.innerHTML=head+list.slice().reverse().map(orderCard).join('');
+}
+function mutateOrder(no,fn){
+  var orders=getOrders(curPhone());
+  var od=orders.filter(function(o){return o.no===no;})[0];
+  if(!od) return null;
+  fn(od); saveOrders(curPhone(),orders); return od;
+}
+function cancelOrder(no){
+  var od=getOrders(curPhone()).filter(function(o){return o.no===no;})[0];
+  if(!od) return;
+  var tip=od.total>0?'确认申请退款 / 取消？退款规则按商品须知展示，样机不做真实退款。':'确认取消预约？公益场次请提前 24 小时取消。';
+  if(!confirm(tip)) return;
+  mutateOrder(no,function(o){ o.status=(o.total>0&&o.status!=='待确认收款')?'退款中':'已取消'; });
+  toast('已处理'); renderOrders(); if(state.view==='mybook') renderMyBook();
+}
+function refundDone(no){ mutateOrder(no,function(o){o.status='已退款';}); toast('退款已到账（演示）'); renderOrders(); }
+function shipDone(no){ mutateOrder(no,function(o){o.status='已完成';}); toast('订单已完成（演示）'); renderOrders(); }
+
+/* 核销码页（用户侧） */
+function openTicket(no){
+  var orders=getOrders(curPhone());
+  var od=orders.filter(function(o){return o.no===no;})[0];
+  if(!od){ toast('订单不存在'); return; }
+  if(od.status==='待确认收款'){ toast('收款确认后才生成核销码'); return; }
+  if(!od.hx){ od.hx=genHxCode(); saveOrders(curPhone(),orders); }
+  var dimmed=['已核销','已取消','退款中','已退款','已完成'].indexOf(od.status)>=0;
+  var body=document.getElementById('ticketBody');
+  var items=od.items.map(function(i){ return esc(i.name)+' ×'+i.qty; }).join('、');
+  body.innerHTML=
+    '<div class="ticket">'+
+    '<div class="qr-wrap"><div class="qr-code'+(dimmed?' dim':'')+'">'+qrSvg(qrPayload(od),220)+'</div></div>'+
+    '<div class="hx">'+(od.hx||'')+'</div>'+
+    '<div class="hx-sub">人读码：'+(od.hx?od.hx.slice(2):'')+' · 订单号 '+od.no+'</div>'+
+    '<div class="ord-card" style="width:100%;margin-top:16px">'+
+      '<div class="r"><span>商品</span><span>'+items+'</span></div>'+
+      '<div class="r"><span>核销方式</span><span>'+esc(od.shipType)+(od.addr?' · '+esc(od.addr):'')+'</span></div>'+
+      '<div class="r"><span>金额</span><span>¥'+od.total+'</span></div>'+
+      '<div class="r"><span>状态</span><span>'+od.status+'</span></div>'+
+    '</div>'+
+    (dimmed?'<div class="note" style="margin-top:12px">本券已'+od.status.replace('已','')+'，不可重复使用</div>':'<div class="note" style="margin-top:12px">到店/到场请出示本核销码，由工作人员扫码或输入人读码核验</div>')+
+    '</div>';
+  show('ticket');
+}
+
+function refreshBadge(){
+  var b=document.getElementById('cartBadge'); var n=cartCount();
+  b.textContent=n; b.classList.toggle('hidden', n===0);
+}
+
+function renderHome(){
+  document.getElementById('chans').innerHTML = CHANS.map(function(c){
+    return '<div class="chan" onclick="goCat(\''+c[0]+'\')"><div class="c" style="background:linear-gradient(135deg,'+c[3]+','+c[4]+')">'+c[1]+'</div><div class="t">'+c[0]+'</div><div class="d">'+c[2]+'</div></div>';
+  }).join('');
+  document.getElementById('zones').innerHTML = ZONES.map(function(z){
+    return '<div class="zone"><div class="zt">'+z[0]+'</div><div class="zd">'+z[1]+'</div><div class="zi">'+z[2]+'</div></div>';
+  }).join('');
+  document.getElementById('recs').innerHTML = FIRST8.map(function(id){
+    var s = byId(id); if(!s) return '';
+    var tag = s.subject==='公益类' ? '<span class="badge">公益 · 0 元</span>' : (s.form==='体验'?'<span class="badge paid">付费体验</span>':'');
+    return '<div class="rec" onclick="openDetail(\''+s.id+'\')"><div class="ph"><img loading="lazy" decoding="async" onerror="this.style.opacity=0" src="img/'+s.id+'.jpg?v=20261222f" alt="">'+tag+'</div>'+
+      '<div class="info"><div class="rt">'+esc(s.name)+'</div><div class="rs">'+esc(s.subtitle)+'</div>'+
+      '<div class="rp">'+priceText(s)+' <small>｜ '+s.verify+'</small></div></div></div>';
+  }).join('');
+}
+
+function goCat(c){ state.cat=c; state.sub='全部'; state.view='cat'; show('cat'); }
+
+function renderCat(){
+  var cats=['吃','喝','穿','行'];
+  document.getElementById('catTabs').innerHTML = cats.map(function(c){
+    return '<div class="cat-tab'+(c===state.cat?' on':'')+'" onclick="setCat(\''+c+'\')">'+c+'</div>';
+  }).join('');
+  var list = SKUS.filter(function(s){return s.cat===state.cat;});
+  var subs = ['全部']; list.forEach(function(s){ if(subs.indexOf(s.subcat)<0) subs.push(s.subcat); });
+  document.getElementById('subTabs').innerHTML = subs.map(function(x){
+    return '<div class="chip'+(x===state.sub?' on':'')+'" onclick="setSub(\''+x+'\')">'+x+'</div>';
+  }).join('');
+  var show = list.filter(function(s){return state.sub==='全部'||s.subcat===state.sub;});
+  document.getElementById('catGrid').innerHTML = show.map(function(s){
+    var tag = s.subject==='公益类' ? '<span class="badge">公益 · 0 元</span>' : '';
+    return '<div class="card" onclick="openDetail(\''+s.id+'\')"><div class="ph"><img loading="lazy" decoding="async" onerror="this.style.opacity=0" src="img/'+s.id+'.jpg?v=20261222f" alt="">'+tag+'</div>'+
+      '<div class="body"><div class="nm">'+esc(s.name)+'</div><div class="sub">'+esc(s.subtitle)+'</div>'+
+      '<div class="pr">'+priceText(s)+'</div></div></div>';
+  }).join('');
+}
+function setCat(c){ state.cat=c; state.sub='全部'; renderCat(); }
+function setSub(x){ state.sub=x; renderCat(); }
+
+function renderBook(){
+  var tabs=['全部','公益·0元','付费'];
+  document.getElementById('bookTabs').innerHTML = tabs.map(function(t){
+    return '<div class="cat-tab'+(t===state.book?' on':'')+'" onclick="setBook(\''+t+'\')">'+t+'</div>';
+  }).join('');
+  var list = SKUS.filter(function(s){return s.form==='体验';});
+  if(state.book==='公益·0元') list = list.filter(function(s){return s.subject==='公益类';});
+  if(state.book==='付费') list = list.filter(function(s){return s.subject!=='公益类';});
+  document.getElementById('bookList').innerHTML = list.map(function(s){
+    var badge = s.subject==='公益类' ? '<span class="badge">公益 · 0 元</span>' : '<span class="badge paid">付费 ¥'+s.price+'</span>';
+    return '<div class="row" onclick="openDetail(\''+s.id+'\')"><div class="ph"><img loading="lazy" decoding="async" onerror="this.style.opacity=0" src="img/'+s.id+'.jpg?v=20261222f" alt="">'+badge+'</div>'+
+      '<div class="in"><div class="nm">'+esc(s.name)+'</div><div class="ds">'+esc(s.subtitle)+'</div>'+
+      '<div class="mt">'+esc(s.session)+' <small>｜ 每场 '+s.stock+' 个名额</small></div></div></div>';
+  }).join('');
+}
+function setBook(t){ state.book=t; renderBook(); }
+
+function openDetail(id){
+  var s = byId(id); if(!s) return;
+  document.getElementById('dTitle').textContent = s.cat + ' · ' + s.subcat;
+  var tags = s.tags.slice(0,4).map(function(t){return '<span>'+t+'</span>';}).join('');
+  var pts = s.points_sale.map(function(p){return '<li>'+esc(p)+'</li>';}).join('');
+  var badge = s.subject==='公益类' ? '<span class="badge">公益 · 0 元</span>' : (s.form==='体验'?'<span class="badge paid">付费体验</span>':'');
+  var html = '<div class="d-hero"><img loading="lazy" decoding="async" onerror="this.style.opacity=0" src="img/'+s.id+'.jpg?v=20261222f" alt="">'+badge+'</div>'+
+   '<div class="d-body">'+
+   '<div class="d-price">'+priceText(s)+(s.form==='实物'?'':' <small>／人</small>')+'</div>'+
+   '<div class="d-name">'+esc(s.name)+'</div>'+
+   '<div class="d-sub">'+esc(s.subtitle)+'</div>'+
+   '<div class="d-tags">'+tags+'</div>'+
+   '<div class="d-h">商品卖点</div><ul class="d-points">'+pts+'</ul>'+
+   '<div class="d-h">详情</div><div class="d-txt">'+esc(s.detail)+'</div>'+
+   (s.story ? '<div class="d-h">非遗故事</div><div class="d-txt">'+esc(s.story)+'</div>' : '')+
+   '<div class="d-h">须知</div><div class="d-note">'+esc(s.notice)+'</div>'+
+   (s.form==='体验' ? '<div class="d-h">选择场次</div><div class="fld"><select id="sessionSel">'+sessionOptions(s).map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>';}).join('')+'</select></div>' : (s.session ? '<div class="d-h">场次</div><div class="d-meta"><span>'+esc(s.session)+'</span></div>' : ''))+
+   '<div class="d-meta"><span>主体：'+s.subject+'</span><span>核销：'+s.verify+'</span><span>库存/名额：'+s.stock+'</span>'+
+   (s.points.length?'<span>点位：'+esc(s.points.join('、'))+'</span>':'')+'</div>'+
+   '<div class="note">价格为暂定值（模拟数据）· 标签与副标题为现行版本，改稿在途</div>'+
+   '</div>';
+  document.getElementById('dInner').innerHTML = html;
+  curDetailId=s.id; updateFavBtn();
+  var cartBtn=document.getElementById('cartBtn'), btn=document.getElementById('buyBtn');
+  var is公益=s.subject==='公益类';
+  // 三态：实物商业=加购+立即购买；公益体验=仅0元预约；付费体验=加购+立即预约
+  if(is公益){
+    cartBtn.style.display='none';
+    btn.textContent='0 元预约';
+    btn.onclick=function(){ bookPublic(s); };
+  } else {
+    cartBtn.style.display='flex';
+    cartBtn.textContent='加入购物车';
+    cartBtn.onclick=function(){ addToCart(s.id); };
+    btn.textContent = s.form==='体验' ? '立即预约' : '立即购买';
+    btn.onclick=function(){ if(!requireLogin())return; buyNow(s); };
+  }
+  document.getElementById('detail').classList.add('open');
+  document.getElementById('dFoot').style.display = 'flex';
+  document.getElementById('detail').scrollTop = 0;
+}
+function closeDetail(){
+  document.getElementById('detail').classList.remove('open');
+  document.getElementById('dFoot').style.display = 'none';
+}
+
+function show(v){
+  state.view = v;
+  ['home','cat','book','me','login','register','cart','order','pay','orders','ticket','staff','fav','addr','search','mybook','service'].forEach(function(x){
+    var el=document.getElementById('v-'+x); if(el) el.style.display = (x===v?'block':'none');
+  });
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.classList.toggle('on', t.getAttribute('data-v')===v);
+  });
+  if(v==='home') renderHome();
+  if(v==='cat') renderCat();
+  if(v==='book') renderBook();
+  if(v==='me') renderMe();
+  if(v==='cart') renderCart();
+  if(v==='orders') renderOrders();
+  if(v==='ticket'){}
+  if(v==='staff') renderStaff();
+  if(v==='fav') renderFav();
+  if(v==='addr') renderAddr();
+  if(v==='search') renderSearch();
+  if(v==='mybook') renderMyBook();
+  if(v==='service') renderService();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.tab').forEach(function(t){
+  t.onclick = function(){ show(t.getAttribute('data-v')); };
+});
+document.getElementById('q').addEventListener('input', function(e){ doSearch(e.target.value); });
+document.getElementById('q').addEventListener('keydown', function(e){ if(e.key==='Enter'){ doSearch(e.target.value); } });
+
+/* ===== 第一批补全：收藏 / 地址簿 / 搜索 / 预约 / 客服 ===== */
+function ensureFields(phone){
+  var a=allAccounts(); if(!a[phone]) return null;
+  if(!Array.isArray(a[phone].fav)) a[phone].fav=[];
+  if(!Array.isArray(a[phone].addresses)) a[phone].addresses=[];
+  if(!Array.isArray(a[phone].orders)) a[phone].orders=[];
+  if(!Array.isArray(a[phone].cart)) a[phone].cart=[];
+  saveAccounts(a); return a[phone];
+}
+function getFav(phone){ var acc=ensureFields(phone); return acc?acc.fav:[]; }
+function isFav(id){ var p=curPhone(); return p?getFav(p).indexOf(id)>=0:false; }
+function updateFavBtn(){
+  var b=document.getElementById('favBtn'); if(!b) return;
+  var on=curDetailId&&isFav(curDetailId);
+  b.textContent=on?'★':'☆'; b.classList.toggle('on',!!on);
+}
+function toggleFav(id){
+  if(!requireLogin()) return;
+  var a=allAccounts(); var acc=a[curPhone()];
+  if(!Array.isArray(acc.fav)) acc.fav=[];
+  var i=acc.fav.indexOf(id);
+  if(i>=0){ acc.fav.splice(i,1); toast('已取消收藏'); }
+  else { acc.fav.push(id); toast('已加入收藏'); }
+  saveAccounts(a); updateFavBtn();
+  if(state.view==='fav') renderFav();
+}
+function toggleFavCurrent(){ if(curDetailId) toggleFav(curDetailId); }
+function showFav(){ if(!requireLogin()) return; show('fav'); }
+function renderFav(){
+  var body=document.getElementById('favBody');
+  if(!curAccount()){ body.innerHTML='<div class="empty">请先登录后查看收藏</div>'; return; }
+  var fav=getFav(curPhone());
+  if(!fav.length){
+    body.innerHTML='<div class="empty">还没有收藏，去逛逛吧<br><button class="auth-btn primary" style="width:140px;margin:14px auto 0" onclick="show(\'home\')">去逛逛</button></div>';
+    return;
+  }
+  body.innerHTML='<div class="list">'+fav.map(function(id){
+    var s=byId(id); if(!s) return '';
+    return '<div class="row" onclick="openDetail(\''+s.id+'\')"><div class="ph"><img loading="lazy" src="img/'+s.id+'.jpg?v=20261222f" alt=""></div>'+
+      '<div class="in"><div class="nm">'+esc(s.name)+'</div><div class="ds">'+esc(s.subtitle)+'</div>'+
+      '<div class="mt">'+priceText(s)+' <small>'+esc(s.tags.slice(0,2).join(' · '))+'</small></div>'+
+      '<button class="mini-btn danger" style="margin-top:7px" onclick="event.stopPropagation();toggleFav(\''+s.id+'\')">取消收藏</button></div></div>';
+  }).join('')+'</div>';
+}
+
+function getAddresses(phone){ var acc=ensureFields(phone); return acc?acc.addresses:[]; }
+function showAddr(){ if(!requireLogin()) return; show('addr'); }
+function renderAddr(){
+  var body=document.getElementById('addrBody');
+  if(!curAccount()){ body.innerHTML='<div class="empty">请先登录后查看地址簿</div>'; return; }
+  var list=getAddresses(curPhone());
+  var towns=['金海','南桥','奉城','庄行','青村','四团','柘林','其他'];
+  var edit=addrEditId?list.filter(function(a){return a.addrId===addrEditId;})[0]:null;
+  var form='<div class="ord-card"><h4>'+(edit?'编辑地址':'新增地址')+'</h4>'+
+    '<div class="fld"><label>姓名</label><input id="adName" maxlength="20" value="'+esc(edit?edit.name:'')+'"><div class="err" id="adNameErr"></div></div>'+
+    '<div class="fld"><label>手机号</label><input id="adPhone" inputmode="numeric" maxlength="11" value="'+esc(edit?edit.phone:'')+'"><div class="err" id="adPhoneErr"></div></div>'+
+    '<div class="fld"><label>街道</label><select id="adTown">'+towns.map(function(t){return '<option'+(edit&&edit.town===t?' selected':'')+'>'+t+'</option>';}).join('')+'</select></div>'+
+    '<div class="fld"><label>详细地址</label><input id="adDetail" maxlength="60" value="'+esc(edit?edit.detail:'')+'" placeholder="不少于 5 字"><div class="err" id="adDetailErr"></div></div>'+
+    '<div class="agree"><input type="checkbox" id="adDefault"'+(edit&&edit.isDefault?' checked':'')+'><span>设为默认地址</span></div>'+
+    '<button class="auth-btn primary" onclick="saveAddr()">保存地址</button>'+
+    (edit?'<button class="auth-btn ghost" onclick="addrEditId=null;renderAddr()">取消编辑</button>':'')+'</div>';
+  var cards=list.length?list.map(function(a){
+    return '<div class="addr-card"><b>'+esc(a.name)+'</b>'+(a.isDefault?'<span class="tag-def">默认</span>':'')+
+      '<div style="color:var(--ink2);font-size:12px;margin-top:4px">'+esc(maskPhone(a.phone))+' · '+esc(a.town)+' '+esc(a.detail)+'</div>'+
+      '<div style="margin-top:9px;display:flex;gap:7px;flex-wrap:wrap">'+
+      '<button class="mini-btn" onclick="editAddr(\''+a.addrId+'\')">编辑</button>'+
+      '<button class="mini-btn danger" onclick="delAddr(\''+a.addrId+'\')">删除</button>'+
+      (a.isDefault?'':'<button class="mini-btn" onclick="setDefaultAddr(\''+a.addrId+'\')">设为默认</button>')+
+      '</div></div>';
+  }).join(''):'<div class="empty">地址簿还是空的，先新增一条吧</div>';
+  body.innerHTML=cards+form;
+}
+function saveAddr(){
+  var name=document.getElementById('adName').value.trim();
+  var phone=document.getElementById('adPhone').value.trim();
+  var town=document.getElementById('adTown').value;
+  var detail=document.getElementById('adDetail').value.trim();
+  var isDef=document.getElementById('adDefault').checked;
+  setErr('adNameErr',''); setErr('adPhoneErr',''); setErr('adDetailErr','');
+  var ok=true;
+  if(!name){ setErr('adNameErr','请填写姓名'); ok=false; }
+  if(!validPhone(phone)){ setErr('adPhoneErr','请输入 11 位有效手机号'); ok=false; }
+  if(detail.length<5){ setErr('adDetailErr','详细地址不少于 5 字'); ok=false; }
+  if(!ok) return;
+  var a=allAccounts(); var acc=a[curPhone()];
+  if(!Array.isArray(acc.addresses)) acc.addresses=[];
+  if(addrEditId){
+    acc.addresses.forEach(function(x){ if(x.addrId===addrEditId){ x.name=name; x.phone=phone; x.town=town; x.detail=detail; } });
+  } else {
+    var nid='AD'+String(Date.now()).slice(-6);
+    acc.addresses.push({addrId:nid,name:name,phone:phone,town:town,detail:detail,isDefault:false,createdAt:Date.now()});
+    addrEditId=nid;
+  }
+  if(isDef||acc.addresses.length===1){
+    acc.addresses.forEach(function(x){ x.isDefault=(x.addrId===addrEditId); });
+  }
+  saveAccounts(a); addrEditId=null; toast('地址已保存'); renderAddr();
+}
+function editAddr(id){ addrEditId=id; renderAddr(); window.scrollTo(0,document.body.scrollHeight); }
+function delAddr(id){
+  if(!confirm('确认删除这条地址？')) return;
+  var a=allAccounts(); var acc=a[curPhone()];
+  var wasDef=(acc.addresses||[]).some(function(x){return x.addrId===id&&x.isDefault;});
+  acc.addresses=(acc.addresses||[]).filter(function(x){return x.addrId!==id;});
+  if(wasDef&&acc.addresses.length) acc.addresses[0].isDefault=true;
+  saveAccounts(a); if(addrEditId===id) addrEditId=null; toast('已删除'); renderAddr();
+}
+function setDefaultAddr(id){
+  var a=allAccounts(); var acc=a[curPhone()];
+  (acc.addresses||[]).forEach(function(x){ x.isDefault=(x.addrId===id); });
+  saveAccounts(a); toast('已设为默认'); renderAddr();
+}
+function chooseAddr(id){
+  var a=getAddresses(curPhone()).filter(function(x){return x.addrId===id;})[0];
+  if(!a||!orderDraft) return;
+  orderDraft.name=a.name; orderDraft.phone=a.phone;
+  orderDraft.addr=a.town+' '+a.detail; orderDraft.addrId=a.addrId;
+  renderOrder(); toast('已选择地址');
+}
+
+function doSearch(raw){
+  var kw=(raw||'').trim().replace(/\s+/g,'');
+  state.q=kw;
+  if(!kw){ state.searchCat=null; show('home'); return; }
+  if(state.view==='cat') state.searchCat=state.cat;
+  else if(state.view!=='search') state.searchCat=null;
+  show('search');
+}
+function searchHits(){
+  var kw=state.q.toLowerCase();
+  return SKUS.filter(function(s){
+    if(state.searchCat&&s.cat!==state.searchCat) return false;
+    var hay=(s.name+' '+s.subcat+' '+s.subtitle+' '+s.tags.join(' ')+' '+s.zones.join(' ')+' '+s.points_sale.join(' ')).replace(/\s+/g,'').toLowerCase();
+    return hay.indexOf(kw)>=0;
+  });
+}
+function renderSearch(){
+  var body=document.getElementById('searchBody');
+  var hits=searchHits();
+  var head='<div class="sec">搜索「'+esc(state.q)+'」 <small>'+(state.searchCat?esc(state.searchCat)+'类内 · ':'')+'共 '+hits.length+' 件</small></div>';
+  if(!hits.length){
+    body.innerHTML=head+'<div class="empty">未找到相关非遗好物，换个关键词试试</div>';
+    return;
+  }
+  body.innerHTML=head+'<div class="grid">'+hits.map(function(s){
+    var tag=s.subject==='公益类'?'<span class="badge">公益 · 0 元</span>':'';
+    return '<div class="card" onclick="openDetail(\''+s.id+'\')"><div class="ph"><img loading="lazy" src="img/'+s.id+'.jpg?v=20261222f" alt="">'+tag+'</div>'+
+      '<div class="body"><div class="nm">'+esc(s.name)+'</div><div class="sub">'+esc(s.subtitle)+'</div>'+
+      '<div class="pr">'+priceText(s)+'</div></div></div>';
+  }).join('')+'</div>';
+}
+
+function sessionOptions(s){
+  if(!s.session) return ['场次待定'];
+  return s.session.split('/').map(function(x){return x.trim();}).filter(Boolean);
+}
+function bookPublic(s){
+  if(!requireLogin()) return;
+  var sel=document.getElementById('sessionSel');
+  var session=sel?sel.value:(s.session||'');
+  var orders=getOrders(curPhone());
+  var used=orders.filter(function(o){
+    return o.orderType==='预约'&&o.status!=='已取消'&&o.items.some(function(i){return i.id===s.id;});
+  }).reduce(function(n,o){ return n+o.items.filter(function(i){return i.id===s.id;}).reduce(function(m,i){return m+i.qty;},0); },0);
+  if(used>=2){ toast('公益场次每人限约 2 个名额'); return; }
+  var acc=curAccount();
+  var order={
+    no:genOrderNo(orders.length+1), createdAt:Date.now(), status:'已预约', orderType:'预约',
+    items:[{id:s.id,name:s.name,qty:1,price:0,unit:s.unit,img:s.id,verify:s.verify,session:session,form:s.form,subject:s.subject}],
+    session:session, shipType:'预约场次', name:acc.name, phone:acc.phone,
+    addr:(s.points&&s.points[0])||'', remark:'', total:0, subject:s.subject, payTail:'', hx:genHxCode()
+  };
+  orders.push(order); saveOrders(curPhone(),orders);
+  closeDetail();
+  toast('预约成功，到场出示核销码');
+  showMyBook();
+}
+function showMyBook(){ if(!requireLogin()) return; show('mybook'); }
+function renderMyBook(){
+  var body=document.getElementById('myBookBody');
+  if(!curAccount()){ body.innerHTML='<div class="empty">请先登录后查看预约</div>'; return; }
+  var list=getOrders(curPhone()).filter(function(o){return o.orderType==='预约';});
+  if(!list.length){
+    body.innerHTML='<div class="empty">还没有预约<br><button class="auth-btn primary" style="width:150px;margin:14px auto 0" onclick="show(\'book\')">去看体验场次</button></div>';
+    return;
+  }
+  body.innerHTML=list.slice().reverse().map(orderCard).join('')+
+    '<div class="note">公益场次请提前 24 小时取消；付费体验退款规则按商品须知展示。</div>';
+}
+
+function showService(){ show('service'); }
+function renderService(){
+  var faqs=[
+    ['怎么取货？','实物可快递发货，也可到点位自提；自提与体验凭核销码到场核验。点位以商品详情和订单页为准。'],
+    ['能否退款？','未发货可申请退款；已发货按商品须知与平台规则处理。样机内申请后状态变为退款中，不做真实退款。'],
+    ['能否开票？','如需发票请联系客服确认开票主体与类目，公益类与商业类分开处理。'],
+    ['开课时间？','体验场次见商品详情的场次选择；公益场次每人限约 2 个名额。'],
+    ['自提点在哪？','确认订单页可选择自提点位，订单页会显示所选点位；到点出示核销码。'],
+    ['公益场次怎么约？','登录后打开公益体验详情，选择场次后点「0 元预约」，成功后在「我的预约」查看核销码。'],
+    ['订单在哪看核销码？','「我的 → 我的订单」或「我的预约」中，待核销 / 待自提 / 已预约订单可查看核销码。'],
+    ['过期能退吗？','过期与退改按商品须知处理；公益预约请提前 24 小时取消，特殊情况联系客服。']
+  ];
+  document.getElementById('serviceBody').innerHTML=
+    '<div class="ord-card"><h4>联系客服</h4>'+
+    '<div style="font-size:13px;line-height:1.8">服务时间：周一–周六 9:00–17:00，2 小时内回复<br>客服电话待甲方提供</div>'+
+    '<button class="auth-btn primary" style="margin-top:10px" onclick="toast(\'客服入口占位：过渡方案为微信群 / 人工客服\')">联系客服</button>'+
+    '<button class="auth-btn ghost" onclick="toast(\'小程序客服消息入口占位\')">小程序客服消息</button></div>'+
+    faqs.map(function(f){
+      return '<details class="faq"><summary>'+esc(f[0])+'</summary><div class="fa">'+esc(f[1])+'</div>'+
+        '<button class="mini-btn" style="margin-top:8px" onclick="toast(\'客服入口占位：过渡方案为微信群 / 人工客服\')">联系客服</button></details>';
+    }).join('');
+}
+
+
+refreshBadge();
+show('home');
+</script>
+</body>
+</html>
